@@ -35,6 +35,7 @@ import java.util.List;
  */
 public final class IpaSettingsActivity extends Activity {
     private static final String UPSTREAM = "https://github.com/tiann/iDroid";
+    private static final String ORIGINAL = "https://github.com/Ma7moud3ly/IpaEngine";
 
     private Ui ui;
     private LinearLayout body;
@@ -198,6 +199,8 @@ public final class IpaSettingsActivity extends Activity {
 
         g = ui.card(body, getString(R.string.ipa_settings_about));
         versionRow(g);
+        ui.row(g, getString(R.string.ipa_settings_original), ORIGINAL.substring("https://".length()),
+                v -> UpdateCheck.open(this, ORIGINAL));
         ui.row(g, getString(R.string.ipa_settings_upstream, getString(R.string.upstream_version)), UPSTREAM.substring("https://".length()),
                 v -> UpdateCheck.open(this, UPSTREAM));
         ui.row(g, getString(R.string.settings_licenses), "GPL-3.0-or-later", v -> showLicenses());

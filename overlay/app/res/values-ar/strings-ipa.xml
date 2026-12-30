@@ -97,6 +97,7 @@
     <string name="ipa_settings_stop_confirm">سيتوقف النظام ويُغلق التطبيق. تبقى التطبيقات المثبتة وبياناتها.</string>
     <string name="ipa_settings_collecting">جارٍ جمع السجلات…</string>
     <string name="ipa_settings_about">حول التطبيق</string>
+    <string name="ipa_settings_original">مبني على IpaEngine 0.3.0 من Ma7moud3ly، مع تعديلات odorizzioficial</string>
     <string name="ipa_settings_upstream">مبني على iDroid %1$s</string>
 
     <string name="install_title">جارٍ التثبيت</string>

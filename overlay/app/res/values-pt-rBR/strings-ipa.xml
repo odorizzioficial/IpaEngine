@@ -91,6 +91,7 @@
     <string name="ipa_settings_stop_confirm">O iOS para e o app fecha. Os apps instalados e os dados deles continuam salvos.</string>
     <string name="ipa_settings_collecting">Reunindo os logs…</string>
     <string name="ipa_settings_about">Sobre</string>
+    <string name="ipa_settings_original">Baseado no IpaEngine 0.3.0, de Ma7moud3ly, modificado por odorizzioficial</string>
     <string name="ipa_settings_upstream">Baseado no iDroid %1$s</string>
     <string name="install_title">Instalando</string>
     <string name="install_preparing">Preparando…</string>

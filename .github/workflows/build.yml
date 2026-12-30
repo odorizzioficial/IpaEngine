@@ -3,8 +3,8 @@
 #   a pull request to main   tests and builds; the APK is the run's artifact, signed with a key
 #                            made for the run
 #   a tag v*                 tests, builds, signs with the project's key and publishes the
-#                            release. A tag with a "-" (v0.1.0-rc1) makes a pre-release, which
-#                            the app's update check does not offer
+#                            release, which the app's update check offers. Each beta has a
+#                            higher number than the last: v0.3.1-beta, v0.3.2-beta
 #   by hand                  as a pull request
 #
 # A release needs the repository's secrets KEYSTORE_BASE64, KEYSTORE_PASSWORD and, where they
@@ -32,7 +32,7 @@ env:
   IDROID_TAG: v0.11.0
   IDROID_SHA256: 27369108944b10dbbcd2ed744eb497fe0f6a691b36a92b3a4f38b01d12616e7c
   # The project's signing certificate. Android updates the app only with the same one.
-  CERT_SHA256: e632303f5c22a8aec2165f8ca75cf11d1376eb456bba92dc621e4464c6818489
+  CERT_SHA256: 5789209eb71ac2456fbd9137619b3f2084f8dd898a776e300bcb3f57e3e484ad
 
 jobs:
   test:
@@ -78,8 +78,8 @@ jobs:
             { echo "::error::$GITHUB_REF_NAME is no version tag, such as v0.1.0"; exit 1; }
           [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] ||
             { echo "::error::A release needs the secrets KEYSTORE_BASE64 and KEYSTORE_PASSWORD"; exit 1; }
-          git merge-base --is-ancestor HEAD origin/main ||
-            { echo "::error::$GITHUB_REF_NAME is not on main"; exit 1; }
+          git merge-base --is-ancestor HEAD origin/beta ||
+            { echo "::error::$GITHUB_REF_NAME is not on beta"; exit 1; }
 
       - name: iDroid's prebuilt parts
         run: |
@@ -176,19 +176,17 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           TAG=$GITHUB_REF_NAME
-          KIND=--latest
-          [[ "$TAG" != *-* ]] || KIND=--prerelease
+          KIND=--latest  # a beta (v0.3.1-beta) too: the app offers the latest
           # Run again for a release that is there: only the APK is replaced.
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "dist/IpaEngine-$TAG.apk" --clobber
           else
             gh release create "$TAG" "dist/IpaEngine-$TAG.apk" --verify-tag $KIND \
-              --title "IpaEngine ${TAG#v}" --notes-file dist/notes.md
+              --title "IpaEngine Beta ${TAG#v}" --notes-file dist/notes.md
           fi
       # What the app asks at a start (UpdateCheck, UpdateSite): where the latest release's page
       # redirects, and whether its APK is there by the name the app expects.
       - name: Check that the app finds the release
-        if: ${{ !contains(github.ref_name, '-') }}
         run: |
           SITE=https://github.com/$GITHUB_REPOSITORY/releases
           for i in 1 2 3 4 5 6; do
