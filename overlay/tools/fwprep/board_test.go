@@ -66,6 +66,15 @@ func TestPlaybackJobs(t *testing.T) {
 	}
 }
 
+// A browser with its own engine draws its pages in an extension of its app, which pkd finds and starts.
+func TestExtensionJob(t *testing.T) {
+	doc := map[string]any{"LaunchDaemons": map[string]any{"a": map[string]any{"Label": "com.apple.pluginkit.pkd"}}}
+	pruneAppMode(doc, true, false)
+	if len(doc["LaunchDaemons"].(map[string]any)) != 1 {
+		t.Error("com.apple.pluginkit.pkd does not stay")
+	}
+}
+
 // MobileGestalt's daemon stays until its cache is there and is the root's iOS version's.
 func TestGestaltJob(t *testing.T) {
 	root := t.TempDir()
