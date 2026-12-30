@@ -119,6 +119,12 @@ or SoloAmbient. On Android a game plays at the media volume on vibrate and silen
 the switch is always at ring (`atRing` in `MainActivity.java`, `sayRinger` in `ipa-board.c`), and
 `ipa-back.dylib` makes the two categories Playback (`takeSound`).
 
+## Free space
+
+An app that asks how much space there is for something important got 0, and said that the phone is
+full: iOS's CacheDelete service answers that, and app mode does not run it. `ipa-back.dylib` answers
+with the volume's free space (`takeFreeSpace`).
+
 ## Camera
 
 ipa-board puts the app into the main display's layout (`FBMainDisplayLayoutPublisher addElement:`).

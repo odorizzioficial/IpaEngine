@@ -377,6 +377,58 @@ static void takeSound(void) {
   }
 }
 
+// The free space for something important, or not, is what iOS's CacheDelete service says, and app mode
+// does not run it (ipaBoardJobs): the answer is 0, which an app takes for a full phone. The volume's
+// free space takes its place. NSFileManager's own is right as it is.
+static BOOL (*g_urlValue)(id, SEL, id *, id, id *);
+static id (*g_urlValues)(id, SEL, id, id *);
+static const char *const kFreeKeys[] = {"NSURLVolumeAvailableCapacityForImportantUsageKey",
+                                        "NSURLVolumeAvailableCapacityForOpportunisticUsageKey"};
+
+static id keyText(const char *s) { return M1(id, getClass("NSString"), "stringWithUTF8String:", const char *, s); }
+
+static id freeSpace(id url) {
+  id value = 0;
+  return g_urlValue(url, selector("getResourceValue:forKey:error:"), &value, keyText("NSURLVolumeAvailableCapacityKey"), 0) ? value : 0;
+}
+
+static BOOL urlValue(id self, SEL cmd, id *value, id key, id *error) {
+  for (int i = 0; value && key && i < 2; i++) {
+    if (!M1(BOOL, key, "isEqualToString:", id, keyText(kFreeKeys[i]))) continue;
+    id space = freeSpace(self);
+    if (!space) break;
+    *value = space;
+    return 1;
+  }
+  return g_urlValue(self, cmd, value, key, error);
+}
+
+static id urlValues(id self, SEL cmd, id keys, id *error) {
+  id values = g_urlValues(self, cmd, keys, error), changed = 0;
+  for (int i = 0; values && keys && i < 2; i++) {
+    id key = keyText(kFreeKeys[i]);
+    if (!M1(BOOL, keys, "containsObject:", id, key)) continue;
+    id now = M1(id, values, "objectForKey:", id, key);
+    if (now && M0(long long, now, "longLongValue") > 0) continue;
+    id space = freeSpace(self);
+    if (!space) continue;
+    if (!changed) changed = M1(id, getClass("NSMutableDictionary"), "dictionaryWithDictionary:", id, values);
+    M2(void, changed, "setObject:forKey:", id, space, id, key);
+  }
+  return changed ? changed : values;
+}
+
+static void takeFreeSpace(void) {
+  id url = getClass("NSURL");
+  id one = url ? instanceMethod(url, selector("getResourceValue:forKey:error:")) : 0;
+  id many = url ? instanceMethod(url, selector("resourceValuesForKeys:error:")) : 0;
+  if (!one || !many) return;
+  g_urlValue = (BOOL (*)(id, SEL, id *, id, id *))implementation(one);
+  g_urlValues = (id (*)(id, SEL, id, id *))implementation(many);
+  setImplementation(one, (void *)urlValue);
+  setImplementation(many, (void *)urlValues);
+}
+
 static void observe(const char *name, BOOL shows) {
   id center = M0(id, getClass("NSNotificationCenter"), "defaultCenter");
   id text = M1(id, getClass("NSString"), "stringWithUTF8String:", const char *, name);
@@ -861,5 +913,6 @@ __attribute__((constructor)) static void load(void) {
   }
   answerNotifications();  // before the app's own code too: some ask as they start
   takeSound();
+  takeFreeSpace();
   dispatch_after_f(dispatch_time(0, 0), _dispatch_main_q, 0, start);
 }
