@@ -70,6 +70,12 @@ stays portrait, as on an iPhone, and Android's window turns with it:
 
 While the window is landscape, Android's status bar is hidden; a swipe from the top edge shows it.
 
+## Free space
+
+An app that asks how much space there is for something important got 0, and said that the phone is
+full: iOS's CacheDelete service answers that, and app mode does not run it. `ipa-back.dylib` answers
+with the volume's free space (`takeFreeSpace`).
+
 ## Camera
 
 ipa-board puts the app into the main display's layout (`FBMainDisplayLayoutPublisher addElement:`).
