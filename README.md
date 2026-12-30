@@ -39,6 +39,7 @@ Projeto original: [IpaEngine, de Ma7moud3ly](https://github.com/Ma7moud3ly/IpaEn
 - [Recursos](#recursos)
 - [Requisitos](#requirements)
 - [Celulares testados](#testados)
+- [Apps testados](#apps-testados)
 - [Problemas conhecidos](#known-issues)
 - [Estrutura](#estrutura)
 - [Compilar](#compilar)
@@ -72,6 +73,7 @@ A beta instala ao lado do IpaEngine original, com os próprios apps e dados.
 - **Voltar duas vezes** seguidas sai do app.
 - **Links** abrem no Android.
 - **Espaço livre:** os apps recebem o valor certo.
+- **Extensões dos apps** (em teste): o serviço do iOS que as inicia fica disponível.
 
 Problema na beta? Fale com [odorizzioficial](https://github.com/odorizzioficial), não com o autor original.
 
@@ -219,6 +221,15 @@ primeira abertura.
 | Huawei nova 9 SE | Snapdragon 680 | | 11 | 4.19 | Funciona, mas vídeos da web não tocam | Ma7moud3ly |
 
 Exynos e Tensor ainda não foram testados.
+
+<a id="apps-testados"></a>
+
+## Apps testados
+
+| App | Celular | Resultado | Testado por |
+| --- | --- | --- | --- |
+| [Aura Browser](https://github.com/vikrant-project/AuraBrowser) | Galaxy A16 | Abre | odorizzioficial |
+| [Reynard](https://github.com/minh-ton/reynard-browser) | Galaxy A16 | Abre, mas as páginas ficam em branco | odorizzioficial |
 
 <a id="known-issues"></a>
 
