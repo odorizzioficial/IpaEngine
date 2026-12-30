@@ -25,6 +25,8 @@ import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * IpaEngine's settings: theme, language, graphics, running in the background, stopping iOS,
@@ -63,6 +65,17 @@ public final class IpaSettingsActivity extends Activity {
         render();  // the battery setting may have changed meanwhile
     }
 
+    /** The refresh rates to choose from: those this phone's screen has, and the one chosen now. */
+    private List<Gpu.RefreshMode> rates(Gpu.RefreshMode now) {
+        float most = 0;
+        for (android.view.Display.Mode m : getWindowManager().getDefaultDisplay().getSupportedModes())
+            most = Math.max(most, m.getRefreshRate());
+        List<Gpu.RefreshMode> rates = new ArrayList<>();
+        for (Gpu.RefreshMode r : Gpu.RefreshMode.values())
+            if (r == now || r.hz <= 60 || r.hz <= most + 1) rates.add(r);
+        return rates;
+    }
+
     private void render() {
         body.removeAllViews();
         TextView title = ui.label(body, getString(R.string.settings_title), 28, ui.textPrimary);
@@ -88,21 +101,21 @@ public final class IpaSettingsActivity extends Activity {
         SharedPreferences display = getSharedPreferences(PhoneDisplay.PREFS, MODE_PRIVATE);
         String[] graphics = {getString(R.string.ipa_graphics_sharp), getString(R.string.ipa_graphics_fast)};
         int now = display.getInt(PhoneDisplay.SCALE, 3) == 2 ? 1 : 0;
-        ui.row(g, getString(R.string.ipa_graphics), graphics[now], v ->
+        ui.row(g, getString(R.string.ipa_graphics), graphics[now], R.string.ipa_graphics_help, v ->
                 ui.choose(getString(R.string.ipa_graphics), graphics, now, which -> {
                     if (which == now) return;
                     display.edit().putInt(PhoneDisplay.SCALE, which == 1 ? 2 : 3).commit();
                     Toast.makeText(this, R.string.ipa_graphics_next, Toast.LENGTH_LONG).show();
                     render();
                 }));
-        Gpu.RefreshMode[] rates = Gpu.RefreshMode.values();
-        String[] rateNames = new String[rates.length];
-        for (int i = 0; i < rates.length; i++) rateNames[i] = getString(rates[i].label);
         Gpu.RefreshMode rate = Gpu.RefreshMode.current(this);
-        ui.row(g, getString(R.string.settings_refresh), getString(rate.detail), v ->
-                ui.choose(getString(R.string.settings_refresh), rateNames, rate.ordinal(), which -> {
-                    if (rates[which] == rate) return;
-                    rates[which].save(this);
+        List<Gpu.RefreshMode> rates = rates(rate);
+        String[] rateNames = new String[rates.size()];
+        for (int i = 0; i < rateNames.length; i++) rateNames[i] = getString(rates.get(i).label);
+        ui.row(g, getString(R.string.settings_refresh), getString(rate.detail), R.string.ipa_refresh_help, v ->
+                ui.choose(getString(R.string.settings_refresh), rateNames, rates.indexOf(rate), which -> {
+                    if (rates.get(which) == rate) return;
+                    rates.get(which).save(this);
                     Toast.makeText(this, R.string.ipa_graphics_next, Toast.LENGTH_LONG).show();
                     render();
                 }));

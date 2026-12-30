@@ -290,7 +290,8 @@ seconds after iOS starts are slower and do not count.
 ## 8. Heat
 
 - iOS draws at 60 Hz unless Settings > Refresh rate says otherwise. The iPhone 14 it runs as has a 60 Hz screen;
-  at 120 the GPU draws up to twice the frames for apps made for 60. **Auto** follows the screen, as before.
+  at 120 the GPU draws up to twice the frames for apps made for 60. **Auto** follows the screen, as before,
+  and 120 and 144 Hz are offered on screens that have them.
 - Graphics start at Fast (2×) on a phone with 6 GB of memory or less, or a processor without LSE atomics: less than half
   the pixels. A choice made in the settings stays (`PowerDefaults.java`).
 

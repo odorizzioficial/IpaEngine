@@ -85,6 +85,12 @@
     <string name="ipa_graphics">الرسومات</string>
     <string name="ipa_graphics_sharp">دقيقة (3×)</string>
     <string name="ipa_graphics_fast">سريعة (2×)</string>
+    <string name="ipa_graphics_help">عدد وحدات البكسل التي يرسمها iOS.\n\nدقيقة (3×): كل التفاصيل كما في iPhone. يعمل الهاتف بجهد أكبر ويسخن أكثر ويستهلك بطارية أكثر.\n\nسريعة (2×): أقل من نصف وحدات البكسل. النصوص والصور أقل حدة قليلًا، والألعاب أسلس وأبرد. الأفضل للهواتف البسيطة أو عند تقطّع لعبة.\n\nيُطبَّق عند بدء تشغيل النظام في المرة القادمة.</string>
+    <string name="ipa_refresh_120">120 هرتز</string>
+    <string name="ipa_refresh_120_detail">120 هرتز: حركة أسلس، مع حرارة واستهلاك بطارية أكثر</string>
+    <string name="ipa_refresh_144">144 هرتز</string>
+    <string name="ipa_refresh_144_detail">144 هرتز: أسلس حركة، مع أعلى حرارة واستهلاك بطارية</string>
+    <string name="ipa_refresh_help">عدد مرات رسم الشاشة في الثانية.\n\nتلقائي: بأقصى سرعة تسمح بها الشاشة.\n120 أو 144 هرتز: حركة أسلس مع حرارة واستهلاك بطارية أكثر، وفقط على الشاشات التي تدعمها.\n60 هرتز: كما في iPhone 14، وهو التوازن الموصى به.\n30 هرتز: أقل جهد، للهواتف البسيطة.\n\nتبقى ألعاب كثيرة عند 30 أو 60 مهما كان الاختيار. وإذا قيّد Android الشاشة، كما في وضع توفير البطارية، يسري حدّه.\n\nيُطبَّق عند بدء تشغيل النظام في المرة القادمة.</string>
     <string name="ipa_graphics_next">يُطبَّق عند بدء تشغيل النظام في المرة القادمة</string>
     <string name="ipa_settings_stop">إيقاف النظام</string>
     <string name="ipa_settings_stop_detail">يوقف النظام ويغلق التطبيق لتحرير الذاكرة</string>
