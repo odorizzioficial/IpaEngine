@@ -703,6 +703,7 @@ final class Kernel {
      * links (new ports) for a restart.
      */
     private static void watchEnd(Context c, Process p, File ended, int boot) {
+        long began = android.os.SystemClock.elapsedRealtime();
         Thread t = new Thread(() -> {
             try {
                 p.waitFor();
@@ -736,6 +737,11 @@ final class Kernel {
                         unexpectedExit = true;
                         restart = false;
                     }
+                    if (restart && restartsInLoop(android.os.SystemClock.elapsedRealtime() - began)) {
+                        Log.w(TAG, "iOS restarts again and again: it stays off");
+                        unexpectedExit = true;
+                        restart = false;
+                    }
                     if (!unexpectedExit) {
                         ++generation;  // this boot's end is no failure
                         Log.i(TAG, "iOS ended itself: " + (restart ? "restart" : "shut down"));
@@ -762,6 +768,23 @@ final class Kernel {
         }, "ikernel-end");
         t.setDaemon(true);
         t.start();
+    }
+
+    /** A start of iOS that ends sooner than this (ms) has not worked. */
+    private static final long SHORT_RUN_MS = 20_000;
+    private static final int SHORT_RUNS = 5;
+    private static int shortRuns;  // in a row; under bootLock
+
+    /**
+     * Whether iOS, which asks for a restart after running for ranMs, has done so SHORT_RUNS times in
+     * a row, each soon after its start: it would go on without end, with the screen waiting. The
+     * person is told then, as of any start that failed, and a new try counts from the beginning.
+     */
+    private static boolean restartsInLoop(long ranMs) {
+        shortRuns = ranMs < SHORT_RUN_MS ? shortRuns + 1 : 0;
+        if (shortRuns < SHORT_RUNS) return false;
+        shortRuns = 0;
+        return true;
     }
 
     private static long procStartTime(int pid) {
