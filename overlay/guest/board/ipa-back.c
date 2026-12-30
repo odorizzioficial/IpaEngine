@@ -336,8 +336,10 @@ static void turnsChanged(id self, SEL cmd, BOOL animated) {
   dispatch_after_f(dispatch_time(0, 700 * 1000000L), _dispatch_main_q, 0, sayTurns);
 }
 
+static void takeLogins(void);
 static void start(void *arg) {
   (void)arg;
+  takeLogins();  // for an app that loads AuthenticationServices as it starts
   if (!getClass("UIApplication") || !getClass("NSNotificationCenter")) return;
   observe("UIKeyboardWillShowNotification", 1);
   observe("UIKeyboardWillHideNotification", 0);
@@ -422,6 +424,132 @@ static void takeLinks(void) {
   g_openInScene = (void (*)(id, SEL, id, id, id))replace("UIScene", "openURL:options:completionHandler:", openLinkInScene);
 }
 
+// Signing in on a web page (ASWebAuthenticationSession: Google's sign-in and others). iOS shows the
+// page in Safari's own process and gives the app the address the page ends on, which begins with
+// the app's scheme. app mode has neither Safari nor AuthenticationServicesAgent. Android's Chrome
+// shows the page instead, and gives the address back (AppLogin.java): the request goes into
+// kLogin (its number, the scheme and the page, a line each), the answer comes in kLoginDone (the
+// number and the address; no address: the person closed the page).
+static const char kLogin[] = "/private/var/idroid/open-login", kLoginDone[] = "/private/var/idroid/login-done";
+enum { kLoginLookMs = 300, kCanceledLogin = 1 };
+static id g_login;  // the session that waits for its answer, retained. Main queue
+static long g_logins;  // the number of the last request
+static void (*setAssociated)(id, const void *, id, unsigned long);
+static id (*associated)(id, const void *);
+static char kPage, kScheme, kDone_;  // the keys of what a session was made with
+static id (*g_initLogin)(id, SEL, id, id, id), (*g_initLoginNew)(id, SEL, id, id, id), (*g_callback)(id, SEL, id);
+static BOOL (*g_startLogin)(id, SEL), (*g_canStartLogin)(id, SEL);
+static void (*g_cancelLogin)(id, SEL);
+
+static void keepLogin(id session, id url, id scheme, id completion) {
+  if (!session) return;
+  setAssociated(session, &kPage, url, 1 /*retain*/);
+  setAssociated(session, &kScheme, scheme, 1);
+  setAssociated(session, &kDone_, completion, 3 /*copy*/);
+}
+
+// -[ASWebAuthenticationSession initWithURL:callbackURLScheme:completionHandler:]
+static id initLogin(id self, SEL cmd, id url, id scheme, id completion) {
+  id session = g_initLogin(self, cmd, url, scheme, completion);
+  keepLogin(session, url, scheme, completion);
+  return session;
+}
+
+// -[ASWebAuthenticationSession initWithURL:callback:completionHandler:], and what its callback was made
+// with. One for an https address has no scheme, and stays iOS's.
+static id initLoginNew(id self, SEL cmd, id url, id callback, id completion) {
+  id session = g_initLoginNew(self, cmd, url, callback, completion);
+  keepLogin(session, url, callback ? associated(callback, &kScheme) : 0, completion);
+  return session;
+}
+static id callbackWithScheme(id self, SEL cmd, id scheme) {
+  id callback = g_callback(self, cmd, scheme);
+  if (callback) setAssociated(callback, &kScheme, scheme, 1);
+  return callback;
+}
+
+static int isPage(id session) {
+  id page = associated(session, &kPage), scheme = page ? M0(id, page, "scheme") : 0;
+  return scheme && associated(session, &kScheme) && associated(session, &kDone_) &&
+         (M1(long, scheme, "caseInsensitiveCompare:", id, string("https")) == 0);
+}
+
+static void endLogin(id address) {
+  id session = g_login, url = address ? M1(id, getClass("NSURL"), "URLWithString:", id, address) : 0, error = 0;
+  g_login = 0;
+  if (!session) return;
+  if (!url)
+    error = ((id(*)(id, SEL, id, long, id))msgSend)(getClass("NSError"), selector("errorWithDomain:code:userInfo:"),
+                                                    string("com.apple.AuthenticationServices.WebAuthenticationSession"),
+                                                    kCanceledLogin, 0);
+  ((void (^)(id, id))associated(session, &kDone_))(url, error);
+  M0(void, session, "release");
+}
+
+// arg: the number of the request it looks for the answer to.
+static void lookForLogin(void *arg) {
+  if (!g_login || (long)arg != g_logins) return;
+  id text = ((id(*)(id, SEL, id, unsigned long, id))msgSend)(
+      getClass("NSString"), selector("stringWithContentsOfFile:encoding:error:"), string(kLoginDone), 4 /*UTF-8*/, 0);
+  id lines = text ? M1(id, text, "componentsSeparatedByString:", id, string("\n")) : 0;
+  if (count(lines) >= 2 && M0(long, at(lines, 0), "integerValue") == (long)arg) {
+    M2(BOOL, M0(id, getClass("NSFileManager"), "defaultManager"), "removeItemAtPath:error:", id, string(kLoginDone), id, 0);
+    id address = at(lines, 1);
+    endLogin(M0(unsigned long, address, "length") ? address : 0);
+    return;
+  }
+  dispatch_after_f(dispatch_time(0, kLoginLookMs * 1000000L), _dispatch_main_q, arg, lookForLogin);
+}
+
+// -[ASWebAuthenticationSession start]
+static BOOL startLogin(id self, SEL cmd) {
+  if (!isPage(self)) return g_startLogin(self, cmd);
+  if (g_login) return 0;  // as iOS: one at a time
+  // The time makes the number another than an earlier run's.
+  struct { long sec; int usec; } tv;
+  gettimeofday(&tv, 0);
+  long number = tv.sec * 1000 + tv.usec / 1000;
+  id parts = M0(id, getClass("NSMutableArray"), "array");
+  M1(void, parts, "addObject:", id, M0(id, M1(id, getClass("NSNumber"), "numberWithLong:", long, number), "stringValue"));
+  M1(void, parts, "addObject:", id, associated(self, &kScheme));
+  M1(void, parts, "addObject:", id, M0(id, associated(self, &kPage), "absoluteString"));
+  id text = M1(id, parts, "componentsJoinedByString:", id, string("\n"));
+  if (!((BOOL(*)(id, SEL, id, BOOL, unsigned long, id))msgSend)(
+          text, selector("writeToFile:atomically:encoding:error:"), string(kLogin), 1, 4 /*UTF-8*/, 0))
+    return g_startLogin(self, cmd);
+  g_login = M0(id, self, "retain");
+  g_logins = number;
+  dispatch_after_f(dispatch_time(0, kLoginLookMs * 1000000L), _dispatch_main_q, (void *)number, lookForLogin);
+  return 1;
+}
+
+static BOOL canStartLogin(id self, SEL cmd) { return isPage(self) ? !g_login : g_canStartLogin(self, cmd); }
+
+static void cancelLogin(id self, SEL cmd) {
+  if (g_login != self) {
+    g_cancelLogin(self, cmd);
+    return;
+  }
+  g_login = 0;
+  M0(void, self, "release");
+}
+
+static void takeLogins(void) {
+  static const char kSession[] = "ASWebAuthenticationSession";
+  setAssociated = (void (*)(id, const void *, id, unsigned long))dlsym(RTLD_DEFAULT, "objc_setAssociatedObject");
+  associated = (id (*)(id, const void *))dlsym(RTLD_DEFAULT, "objc_getAssociatedObject");
+  id (*classMethod)(Class, SEL) = (id (*)(Class, SEL))dlsym(RTLD_DEFAULT, "class_getClassMethod");
+  if (g_startLogin || !getClass(kSession) || !setAssociated || !associated || !classMethod) return;
+  g_initLogin = (id (*)(id, SEL, id, id, id))replace(kSession, "initWithURL:callbackURLScheme:completionHandler:", initLogin);
+  g_initLoginNew = (id (*)(id, SEL, id, id, id))replace(kSession, "initWithURL:callback:completionHandler:", initLoginNew);
+  id callback = getClass("ASWebAuthenticationSessionCallback");
+  id make = callback ? classMethod(callback, selector("callbackWithCustomScheme:")) : 0;
+  if (make) g_callback = (id (*)(id, SEL, id))setImplementation(make, callbackWithScheme);
+  g_canStartLogin = (BOOL (*)(id, SEL))replace(kSession, "canStart", canStartLogin);
+  g_cancelLogin = (void (*)(id, SEL))replace(kSession, "cancel", cancelLogin);
+  g_startLogin = (BOOL (*)(id, SEL))replace(kSession, "start", startLogin);
+}
+
 static id (*g_infoValue)(id, SEL, id);
 
 static int same(const char *a, const char *b) {
@@ -448,6 +576,7 @@ __attribute__((constructor)) static void load(void) {
   implementation = (void *(*)(id))dlsym(RTLD_DEFAULT, "method_getImplementation");
   if (!getClass || !selector || !msgSend || !instanceMethod || !setImplementation || !implementation) return;
   takeLinks();
+  takeLogins();
   // Before the app's own code: Flutter reads the key as it starts.
   id bundle = getClass("NSBundle");
   id method = bundle ? instanceMethod(bundle, selector("objectForInfoDictionaryKey:")) : 0;

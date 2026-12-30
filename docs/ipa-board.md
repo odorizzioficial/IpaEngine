@@ -83,6 +83,19 @@ and the app got an error (`LSApplicationWorkspaceErrorDomain` 115).
 Only `http`, `https`, `mailto`, `tel` and `sms` links. `canOpenURL:` says yes to them. Another iOS
 app's own scheme stays iOS's, and fails as before.
 
+## Signing in on a web page
+
+An app that signs in on a web page (`ASWebAuthenticationSession`, as Google's sign-in) got nothing:
+iOS shows the page in Safari's process, which app mode does not have. Android's Chrome shows it:
+
+1. `ipa-back.dylib` takes `start` (`startLogin`), and writes a number, the app's scheme and the page
+   to `/private/var/idroid/open-login`.
+2. `AppLogin.java` opens the page in Chrome's Auth Tab, and writes the number and the address the
+   page ended on to `login-done`; no address when the page was closed.
+3. The library gives the address to the app, and deletes the file: it can hold a sign-in code.
+
+It needs Chrome 137 or later. A page that ends on an `https` address stays iOS's, and fails as before.
+
 ## Camera
 
 ipa-board puts the app into the main display's layout (`FBMainDisplayLayoutPublisher addElement:`).
