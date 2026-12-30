@@ -9,6 +9,11 @@
 Import an `.ipa`, tap it, and it opens like any Android app.<br>
 **No full iOS. No emulator. No app farm. No TestFlight.** Just the parts of iOS your app uses, running natively on your own phone.
 
+### [Baixar a IpaEngine Beta em português](https://github.com/odorizzioficial/IpaEngine/releases/latest)
+
+Versão beta não oficial, modificada por odorizzioficial · [Requisitos em português](#requisitos-em-português)<br>
+*Unofficial beta, modified by odorizzioficial. The original IpaEngine, by Ma7moud3ly, is below.*
+
 ### [Download the APK](https://github.com/Ma7moud3ly/IpaEngine/releases/latest)
 
 [![License](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
@@ -156,14 +161,42 @@ The design notes behind each step are in [docs/lazy-store.md](docs/lazy-store.md
 
 | Requirement | Details |
 | --- | --- |
-| **Processor** | arm64: Armv8.0 or newer. Those without LSE atomics or FP16 are [new and tested on one phone](docs/lse.md). |
+| **Android** | Android 8 or newer, 64-bit |
+| **Processor** | arm64 only: Armv8.0 or newer. x86 (Intel, AMD), 32-bit phones and Android emulators on a PC do not work. Those without LSE atomics or FP16 are [new and tested on one phone](docs/lse.md). |
 | **Kernel** | Linux 4.14+ without pointer authentication. With it, Linux 5.13+ or a kernel with PAC key control backported (as iDroid). |
-| **Memory** | 4 GB RAM or more. Tested with 6 GB and 12 GB; 4 GB is not tested yet. |
-| **Free storage** | 3 GB for the install, plus your apps |
+| **Memory** | 4 GB RAM or more. 6 GB is safer: tested with 6 GB and 12 GB; 4 GB is not tested yet. |
+| **Free storage** | 3 GB for the install, plus your apps. In the beta, downloading all the parts of iOS is optional and takes about 7.7 GB. |
 | **GPU** | a GPU iDroid supports ([iDroid's KNOWN-ISSUES.md](https://github.com/tiann/iDroid/blob/main/KNOWN-ISSUES.md#gpu)). The Adreno 610 and 618 are tested; on the 610, choose Fast in Settings > Graphics for Flutter apps. |
 | **Apps** | unencrypted `.ipa` files. App Store downloads are encrypted and will not run. An app whose extensions alone are encrypted is installed without them. |
 | **Firmware** | iOS 27.2.1 for iPhone 14 (Apple's software, under Apple's license) |
-| **Tested on** | Poco X3 NFC (Snapdragon 732G, Android 12, Linux 4.14), Galaxy S23 Ultra (Snapdragon 8 Gen 2, Android 17) and Huawei nova 9 SE (Snapdragon 680, Android 11, Linux 4.19) |
+| **Tested on** | Poco X3 NFC (Snapdragon 732G, Android 12, Linux 4.14), Galaxy S23 Ultra (Snapdragon 8 Gen 2, Android 17) and Huawei nova 9 SE (Snapdragon 680, Android 11, Linux 4.19). By odorizzioficial, with test builds of the beta: Galaxy S25 (Snapdragon 8 Elite, 12 GB of RAM, Android 17, Linux 6.6) |
+
+Meeting these does not promise that every phone or app works. Exynos and Tensor phones are not tested yet.
+
+### Requisitos em português
+
+| Requisito | Detalhes |
+| --- | --- |
+| **Android** | Android 8 ou mais novo, de 64 bits |
+| **Processador** | Só ARM de 64 bits (arm64). Não funciona em Intel ou AMD (x86), em celular de 32 bits nem em emulador de Android no PC. |
+| **Kernel** | Linux 4.14 ou mais novo. Processadores mais recentes, com autenticação de ponteiros (PAC), precisam do 5.13 ou de um kernel adaptado pelo fabricante. |
+| **RAM** | 4 GB ou mais. Com 6 GB é mais seguro: 4 GB ainda não foi testado. |
+| **Espaço livre** | 3 GB, mais os seus apps. Baixar o iOS completo é opcional e ocupa cerca de 7,7 GB. |
+| **Placa de vídeo** | Precisa ser [compatível com o iDroid](https://github.com/tiann/iDroid/blob/main/KNOWN-ISSUES.md#gpu) |
+| **Apps** | Arquivos `.ipa` sem criptografia. Os baixados da App Store são criptografados e não abrem. |
+
+**Celulares testados**
+
+| Celular | Processador | Android | Testado por |
+| --- | --- | --- | --- |
+| Galaxy S25 | Snapdragon 8 Elite | 17 | odorizzioficial |
+| Galaxy S23 Ultra | Snapdragon 8 Gen 2 | 17 | Ma7moud3ly |
+| Poco X3 NFC | Snapdragon 732G | 12 | Ma7moud3ly |
+| Huawei nova 9 SE | Snapdragon 680 | 11 | Ma7moud3ly |
+
+Cumprir os requisitos não garante que todo celular ou app funcione. Exynos e Tensor ainda não foram testados.
+
+O app confere o processador, o kernel, a RAM e o espaço na primeira abertura.
 
 ## Known issues
 
