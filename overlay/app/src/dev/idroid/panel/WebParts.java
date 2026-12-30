@@ -47,13 +47,18 @@ final class WebParts {
     }
 
     private static void ask(File store, String profile) throws IOException {
+        if (!send(store, "soon " + profile, 5000)) Log.w(TAG, "the store does not fetch " + profile);
+    }
+
+    /** Sends the lazy store a request; whether it said ok. */
+    static boolean send(File store, String request, int timeoutMs) throws IOException {
         try (LocalSocket s = new LocalSocket()) {
             s.connect(new LocalSocketAddress(store.getPath(), LocalSocketAddress.Namespace.FILESYSTEM));
-            s.setSoTimeout(5000);
-            s.getOutputStream().write(("soon " + profile + "\n").getBytes(StandardCharsets.US_ASCII));
+            s.setSoTimeout(timeoutMs);
+            s.getOutputStream().write((request + "\n").getBytes(StandardCharsets.US_ASCII));
             byte[] b = new byte[32];
             int n = s.getInputStream().read(b);
-            if (n < 2 || b[0] != 'o') Log.w(TAG, "the store does not fetch " + profile);
+            return n >= 2 && b[0] == 'o';
         }
     }
 

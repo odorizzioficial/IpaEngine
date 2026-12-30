@@ -124,7 +124,7 @@ final class FetchProgress {
         boolean failing = s.failing();
         if (failing && !failed) hidden = false;  // a new loss of the connection
         failed = failing;
-        if (failing) badge.hide();
+        if (failing || FullIosService.running()) badge.hide();  // that one has a notification
         else badge.update(s);
         if (hidden || !failing) {
             if (dialog != null) dialog.dismiss();

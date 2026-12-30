@@ -38,6 +38,8 @@ public final class IpaSettingsActivity extends Activity {
     private LinearLayout body;
     private TextView updateDetail;  // under the version: what the check for updates found
     private boolean checking;
+    private TextView fullDetail;  // of all of iOS ahead, or null
+    private boolean measuring;
 
     @Override
     protected void attachBaseContext(android.content.Context base) {
@@ -61,6 +63,73 @@ public final class IpaSettingsActivity extends Activity {
     protected void onResume() {
         super.onResume();
         render();  // the battery setting may have changed meanwhile
+        body.post(followFull);
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        body.removeCallbacks(followFull);
+    }
+
+    private final Runnable followFull = new Runnable() {
+        @Override
+        public void run() {
+            if (fullDetail != null) fullDetail.setText(fullLine());
+            body.postDelayed(this, 1000);
+        }
+    };
+
+    private String fullLine() {
+        FullIosService.State s = FullIosService.state(this);
+        if (measuring) return getString(R.string.setup_ios_preparing);
+        if (FullIosService.running()) return s != null && s.what.equals("running")
+                ? FullIosService.line(this, s) : getString(R.string.setup_ios_preparing);
+        if (s != null && s.what.equals("done")) return getString(R.string.full_done);
+        if (s != null && s.what.equals("space")) return getString(R.string.full_space);
+        if (s != null && s.what.equals("error")) return getString(R.string.full_error);
+        return getString(R.string.full_detail);
+    }
+
+    /** All of iOS's code ahead: says how much it is and starts it, or pauses it. */
+    private void askFull() {
+        if (measuring) return;
+        if (FullIosService.running()) {
+            new AlertDialog.Builder(this)
+                    .setTitle(R.string.full_pause)
+                    .setMessage(R.string.full_pause_detail)
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .setPositiveButton(R.string.setup_ios_pause, (d, w) -> FullIosService.stop(this))
+                    .show();
+            return;
+        }
+        measuring = true;
+        fullDetail.setText(fullLine());
+        android.content.Context app = getApplicationContext();
+        new Thread(() -> {
+            FullIosService.State s = FullIosService.measure(app);
+            runOnUiThread(() -> {
+                measuring = false;
+                if (isFinishing() || isDestroyed()) return;
+                if (fullDetail != null) fullDetail.setText(fullLine());
+                if (s == null) Toast.makeText(this, R.string.full_error, Toast.LENGTH_LONG).show();
+                else if (s.total > 0) confirmFull(s.total);
+            });
+        }, "full size").start();
+    }
+
+    private void confirmFull(long bytes) {
+        String size = android.text.format.Formatter.formatFileSize(this, bytes);
+        String free = android.text.format.Formatter.formatFileSize(this, Kernel.home(this).getUsableSpace());
+        String says = getString(R.string.full_confirm, size, free);
+        if (getSystemService(android.net.ConnectivityManager.class).isActiveNetworkMetered())
+            says += "\n\n" + getString(R.string.firmware_metered, size);
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.full_title)
+                .setMessage(says)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.setup_ios_download_anyway, (d, w) -> FullIosService.start(this))
+                .show();
     }
 
     private void render() {
@@ -97,6 +166,8 @@ public final class IpaSettingsActivity extends Activity {
         boolean battery = Setup.batteryUnrestricted(this);
         ui.row(g, getString(R.string.battery_item), getString(battery ? R.string.battery_off : R.string.battery_on),
                 v -> allowBackground());
+        fullDetail = FullIosService.available(this)
+                ? ui.row(g, getString(R.string.full_title), fullLine(), v -> askFull()) : null;
         ui.row(g, getString(R.string.ipa_settings_stop), getString(R.string.ipa_settings_stop_detail), v -> confirmStop());
         ui.row(g, getString(R.string.settings_logs), getString(R.string.settings_logs_detail), v -> confirmLogs());
 

@@ -94,6 +94,10 @@ final class LazyStore {
         return c.getString(apple ? fromApple : R.string.fetch_error);
     }
 
+    static synchronized boolean running() {
+        return running != null && running.isAlive();
+    }
+
     /** Ends the store's process, if it runs. */
     static synchronized void stop() {
         if (running != null) running.destroy();
