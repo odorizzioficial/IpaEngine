@@ -1173,7 +1173,7 @@ public final class MainActivity extends Activity {
         // Seed the phone's ringer position before starting the boot thread so
         // PanelLink's connect handshake never sends its default (ring=true) ahead
         // of the actual Android ringer mode (#1103).
-        startLink.ringer(audio.getRingerMode() == android.media.AudioManager.RINGER_MODE_NORMAL);
+        startLink.ringer(atRing());
         final AudioLink startSound = new AudioLink();
         sound = startSound;
         syncMacDisplay();
@@ -1265,13 +1265,21 @@ public final class MainActivity extends Activity {
     }
 
     /**
+     * The switch's position. Always at ring in app mode: at silent iOS mutes most games, and on an
+     * Android phone on vibrate or silent a game still plays its sound, at the media volume.
+     */
+    private boolean atRing() {
+        return appMode(Device.current(this)) || audio.getRingerMode() == android.media.AudioManager.RINGER_MODE_NORMAL;
+    }
+
+    /**
      * The phone's ringer mode, as iOS's ring/silent switch: silent or vibrate is the switch at
      * silent. A phone with no switch would otherwise be taken for one at silent.
      */
     private final android.content.BroadcastReceiver ringerMode = new android.content.BroadcastReceiver() {
         @Override
         public void onReceive(android.content.Context context, android.content.Intent intent) {
-            link.ringer(audio.getRingerMode() == android.media.AudioManager.RINGER_MODE_NORMAL);
+            link.ringer(atRing());
         }
     };
 

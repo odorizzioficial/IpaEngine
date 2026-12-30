@@ -70,6 +70,13 @@ stays portrait, as on an iPhone, and Android's window turns with it:
 
 While the window is landscape, Android's status bar is hidden; a swipe from the top edge shows it.
 
+## Sound
+
+iOS mutes most games while the ring/silent switch is at silent: those whose audio session is Ambient
+or SoloAmbient. On Android a game plays at the media volume on vibrate and silent as well. In app mode
+the switch is always at ring (`atRing` in `MainActivity.java`, `sayRinger` in `ipa-board.c`), and
+`ipa-back.dylib` makes the two categories Playback (`takeSound`).
+
 ## Camera
 
 ipa-board puts the app into the main display's layout (`FBMainDisplayLayoutPublisher addElement:`).

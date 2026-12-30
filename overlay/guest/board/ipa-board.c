@@ -519,6 +519,17 @@ static void startGeo(void) {
   resume(service);
 }
 
+// What SpringBoard says of the ring/silent switch: at ring, always (MainActivity's atRing).
+static void sayRinger(void) {
+  static int token;
+  static const char kRinger[] = "com.apple.springboard.ringerstate";
+  unsigned (*check)(const char *, int *) = (unsigned (*)(const char *, int *))dlsym(RTLD_DEFAULT, "notify_register_check");
+  unsigned (*set)(int, unsigned long) = (unsigned (*)(int, unsigned long))dlsym(RTLD_DEFAULT, "notify_set_state");
+  if (!check || !set || check(kRinger, &token)) return;
+  set(token, 1);
+  notify_post(kRinger);
+}
+
 static void watchBacks(void) {
   int token;
   mkfifo(kBack, 0666);
@@ -997,6 +1008,7 @@ static BOOL didFinishLaunching(id self, SEL cmd, id app, id options) {
     if (pthread_create(&thread, 0, rebuildApps, 0) != 0) blog("no thread for the rebuild");
   }
   watchBacks();
+  sayRinger();
   watchTurns();
   startAsks();
   startGeo();
