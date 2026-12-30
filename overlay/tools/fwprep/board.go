@@ -79,6 +79,7 @@ var ipaBoardJobs = map[string]bool{
 	"com.apple.coreservicesd":                  true,
 	"com.apple.assetsd":                        true, // the photo library
 	"com.apple.storekitd":                      true, // in-app purchases
+	"com.apple.pluginkit.pkd":                  true, // starts an app's own extensions
 	"com.apple.mobile.installd":                true,
 	"com.apple.installcoordinationd":           true,
 }
