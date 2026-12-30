@@ -79,6 +79,12 @@
     <string name="ipa_graphics">Gráficos</string>
     <string name="ipa_graphics_sharp">Nítido (3×)</string>
     <string name="ipa_graphics_fast">Rápido (2×)</string>
+    <string name="ipa_graphics_help">Quantos pixels o iOS desenha.\n\nNítido (3×): todos os detalhes, como num iPhone. O celular trabalha mais, esquenta mais e gasta mais bateria.\n\nRápido (2×): menos da metade dos pixels. Textos e imagens ficam um pouco menos nítidos, e os jogos rodam mais lisos e esquentam menos. Melhor para celulares mais simples ou quando um jogo trava.\n\nVale na próxima vez que o iOS iniciar.</string>
+    <string name="ipa_refresh_120">120 Hz</string>
+    <string name="ipa_refresh_120_detail">120 Hz: movimentos mais suaves, com mais calor e gasto de bateria</string>
+    <string name="ipa_refresh_144">144 Hz</string>
+    <string name="ipa_refresh_144_detail">144 Hz: os movimentos mais suaves, com o maior calor e gasto de bateria</string>
+    <string name="ipa_refresh_help">Quantas vezes por segundo a tela é desenhada.\n\nAutomática: o mais rápido que a tela permite.\n120 ou 144 Hz: movimentos mais suaves, com mais calor e gasto de bateria. Só em telas que têm essas taxas.\n60 Hz: como no iPhone 14, o equilíbrio recomendado.\n30 Hz: o menor esforço, para celulares simples.\n\nMuitos jogos ficam em 30 ou 60, seja qual for a escolha. Se o Android limitar a tela, como na economia de bateria, vale o limite dele.\n\nVale na próxima vez que o iOS iniciar.</string>
     <string name="ipa_graphics_next">Vale na próxima vez que o iOS iniciar</string>
     <string name="ipa_settings_stop">Parar o iOS</string>
     <string name="ipa_settings_stop_detail">Encerra o iOS e fecha o app para liberar memória</string>
