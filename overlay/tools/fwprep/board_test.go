@@ -57,6 +57,30 @@ func TestIPABoardServices(t *testing.T) {
 	}
 }
 
+// An app that asks whether it may send notifications waits for usernotificationsd, which has
+// ipa-board ask it. The job stays, and starts only when an app asks for it.
+func TestNotificationJob(t *testing.T) {
+	const label = "com.apple.usernotificationsd"
+	const service = "com.apple.usernotifications.usernotificationservice"
+	doc := map[string]any{"LaunchDaemons": map[string]any{"n": map[string]any{
+		"Label": label, "MachServices": map[string]any{service: true},
+	}}}
+	pruneAppMode(doc, true, false)
+	job, _ := doc["LaunchDaemons"].(map[string]any)["n"].(map[string]any)
+	if job == nil {
+		t.Fatalf("%s does not stay", label)
+	}
+	if services, _ := job["MachServices"].(map[string]any); services[service] != true {
+		t.Errorf("services %v", job["MachServices"])
+	}
+	for _, name := range ipaBoardServices {
+		if name == "com.apple.SBUserNotification" {
+			return
+		}
+	}
+	t.Error("ipa-board does not take iOS's questions")
+}
+
 // mediaplaybackd plays an app's own video and sound files only with mediaparserd, which reads them.
 func TestPlaybackJobs(t *testing.T) {
 	for _, label := range []string{"com.apple.mediaplaybackd", "com.apple.mediaparserd", "com.apple.videocodecd", "com.apple.audiomxd"} {

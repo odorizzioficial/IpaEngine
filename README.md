@@ -112,7 +112,7 @@ flowchart LR
    lazy store fetches the piece (16 KB to 256 KB, small files whole), writes it into the file, and iOS goes on. Each
    part is fetched once and kept. While iOS boots, a profile recorded from real runs is fetched in the background, so
    iOS rarely waits.
-3. **Start only what is needed.** 36 of iOS's services are kept, and most of them start only when an app asks. Siri,
+3. **Start only what is needed.** 37 of iOS's services are kept, and most of them start only when an app asks. Siri,
    widgets, wallpapers and the rest are off, and helpers that have nothing to do are ended.
 4. **Open the app straight away.** `ipa-board`, a small system app of our own, takes SpringBoard's place. It gives your
    app its scene, its display and its touches, and opens it as soon as iOS is up. No Home Screen is built.
@@ -234,7 +234,7 @@ iDroid project, Apple or Google.
 
 - the 1.5 GB download, with the rest of iOS fetched on first use (the lazy store)
 - web page files fetched in the background, and the label that shows downloads
-- `ipa-board` in SpringBoard's place, with about 36 iOS services
+- `ipa-board` in SpringBoard's place, with about 37 iOS services
 - iOS's permission questions as Android dialogs
 - ending idle helpers, and leaving out Siri's speech models
 - installing an app by registering only that app (`ipa-register`)

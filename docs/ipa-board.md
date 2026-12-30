@@ -34,8 +34,9 @@ launch if it has none by then, or when it stops trying. It posts it once for eac
 
 ## Questions
 
-iOS asks whether an app may use the camera, the microphone, the photos or the location with an
-alert that SpringBoard shows. ipa-board receives it and the Android app shows it:
+iOS asks whether an app may use the camera, the microphone, the photos or the location, or send
+notifications, with an alert that SpringBoard shows. The one about notifications comes from
+`usernotificationsd`, which starts when an app asks for it. ipa-board receives it and the Android app shows it:
 
 1. ipa-board takes the Mach service `com.apple.SBUserNotification` and writes the alert's texts
    to `/private/var/idroid/ask-N` (N from 0 to 7).
