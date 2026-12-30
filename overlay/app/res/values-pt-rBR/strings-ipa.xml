@@ -97,4 +97,13 @@
     <string name="install_installed">Instalado</string>
     <string name="install_left_out">Instalado sem estas partes, que a App Store criptografou. Os recursos delas não vão funcionar:\n%1$s</string>
     <string name="install_cancel_late">O iOS já está instalando o app, então não dá mais para cancelar.</string>
+    <string name="full_title">Preparar o iOS completo</string>
+    <string name="full_detail">Baixa antes o código do iOS, para os apps pararem menos na primeira vez que usam cada parte</string>
+    <string name="full_confirm">Baixa %1$s e guarda neste celular (%2$s livres). Depois disso, os apps param menos para buscar partes do iOS. Isso não deixa os gráficos dos jogos mais rápidos.\n\nVocê pode pausar e continuar depois.</string>
+    <string name="full_done">Pronto: todo o código do iOS está neste celular</string>
+    <string name="full_space">Armazenamento insuficiente. Libere espaço e toque para continuar.</string>
+    <string name="full_error">O download parou. Toque para continuar.</string>
+    <string name="full_pause">Pausar o download?</string>
+    <string name="full_pause_detail">O que já foi baixado fica salvo. Você pode continuar depois.</string>
+    <string name="full_pausing">Pausando…</string>
 </resources>
