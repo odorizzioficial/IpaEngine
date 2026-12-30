@@ -1,282 +1,316 @@
 <div align="center">
 
-<img src="docs/images/logo.svg" width="128" alt="IpaEngine logo">
+<img src="docs/images/logo.svg" width="128" alt="Logo do IpaEngine">
 
-# IpaEngine
+# IpaEngine Beta
 
-**Run iOS apps on Android. One tap, one app, about 1.2 GB.**
+**Português (Brasil)** · [English](README.en.md)
 
-Import an `.ipa`, tap it, and it opens like any Android app.<br>
-**No full iOS. No emulator. No app farm. No TestFlight.** Just the parts of iOS your app uses, running natively on your own phone.
+**Rode apps de iOS no Android. Um toque, um app, cerca de 1,2 GB.**
 
-### [Baixar a IpaEngine Beta em português](https://github.com/odorizzioficial/IpaEngine/releases/latest)
+Importe um `.ipa`, toque nele, e ele abre como qualquer app de Android.<br>
+**Sem o iOS inteiro. Sem emulador. Sem fazenda de aparelhos. Sem TestFlight.** Só as partes do iOS que o seu app usa, rodando direto no seu celular.
 
-Versão beta não oficial, modificada por odorizzioficial · [Requisitos em português](#requisitos-em-português)<br>
-*Unofficial beta, modified by odorizzioficial. The original IpaEngine, by Ma7moud3ly, is below.*
+### [Baixar o APK da beta](https://github.com/odorizzioficial/IpaEngine/releases/latest)
 
-### [Download the APK](https://github.com/Ma7moud3ly/IpaEngine/releases/latest)
+Versão beta não oficial, modificada por odorizzioficial.<br>
+Projeto original: [IpaEngine, de Ma7moud3ly](https://github.com/Ma7moud3ly/IpaEngine).
 
-[![License](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
-![Platform](https://img.shields.io/badge/platform-Android%20arm64-3DDC84?logo=android&logoColor=white)
-[![Based on iDroid](https://img.shields.io/badge/based%20on-iDroid%20v0.11.0-34C470)](https://github.com/tiann/iDroid)
+[![Licença](https://img.shields.io/badge/licen%C3%A7a-GPL--3.0--or--later-blue.svg)](LICENSE)
+![Plataforma](https://img.shields.io/badge/plataforma-Android%20arm64-3DDC84?logo=android&logoColor=white)
+[![Baseado no iDroid](https://img.shields.io/badge/baseado%20no-iDroid%20v0.11.0-34C470)](https://github.com/tiann/iDroid)
 
-<img src="docs/images/screen-install.png" width="23%" alt="Downloading iOS from Apple's server: 33%, about 5 minutes left">&nbsp;
-<img src="docs/images/screen-empty.png" width="23%" alt="The home screen after installing iOS: the engine is off, 1.2 GB of storage, no apps yet">&nbsp;
-<img src="docs/images/screen-home.png" width="23%" alt="The home screen: the engine's memory, processor, processes and storage, and two imported apps">&nbsp;
-<img src="docs/images/screen-app.png" width="23%" alt="Wonderous, a Flutter app for iPhone, running on a Poco X3 NFC">
+<img src="docs/images/screen-install.png" width="23%" alt="Baixando o iOS do servidor da Apple: 33%, faltam cerca de 5 minutos">&nbsp;
+<img src="docs/images/screen-empty.png" width="23%" alt="A tela inicial depois de instalar o iOS: motor desligado, 1,2 GB de armazenamento, nenhum app ainda">&nbsp;
+<img src="docs/images/screen-home.png" width="23%" alt="A tela inicial: memória, processador, processos e armazenamento do motor, e dois apps importados">&nbsp;
+<img src="docs/images/screen-app.png" width="23%" alt="Wonderous, um app Flutter para iPhone, rodando num Poco X3 NFC">
 
 </div>
 
 ---
 
-## Contents
+## Conteúdo
 
-- [Install](#install)
-- [The problem](#the-problem)
-- [What's different from iDroid](#whats-different-from-idroid)
-- [How IpaEngine works](#how-ipaengine-works)
-- [Features](#features)
-- [Requirements](#requirements)
-- [Known issues](#known-issues)
-- [Structure](#structure)
-- [Building](#building)
-- [Documentation](#documentation)
-- [Credits and license](#credits-and-license)
+- [Instalar](#install)
+- [O que a beta muda](#beta)
+- [O problema](#problema)
+- [O que muda em relação ao iDroid](#idroid)
+- [Como o IpaEngine funciona](#como-funciona)
+- [Recursos](#recursos)
+- [Requisitos](#requirements)
+- [Celulares testados](#testados)
+- [Problemas conhecidos](#known-issues)
+- [Estrutura](#estrutura)
+- [Compilar](#compilar)
+- [Documentação](#documentacao)
+- [Créditos e licença](#creditos)
 
 ---
 
-## Install
+<a id="install"></a>
 
-1. Download the APK from [Releases](https://github.com/Ma7moud3ly/IpaEngine/releases/latest) on your Android phone and open it.
-2. Open IpaEngine and tap **Download iOS**. It gets 1.5 GB from Apple's server, so use Wi-Fi. You do this once.
-3. Tap **Import IPA**, pick your `.ipa`, and tap the app to open it.
+## Instalar
 
-No computer is needed. Check the [requirements](#requirements) first.
+1. Baixe o APK em [Releases](https://github.com/odorizzioficial/IpaEngine/releases/latest) no seu celular Android e abra.
+2. Abra a IpaEngine Beta e toque em **Baixar o iOS**. São 1,5 GB do servidor da Apple, então use Wi-Fi. Isso é feito uma vez só.
+3. Toque em **Importar IPA**, escolha o seu `.ipa` e toque no app para abrir.
 
-## The problem
+Não precisa de computador. Confira antes os [requisitos](#requirements). Em celulares mais simples, a instalação do iOS e
+dos apps demora mais.
 
-You build iOS apps, native, with Flutter, Kotlin Multiplatform or React Native, but you have no Mac or iPhone to test
-them on. IpaEngine runs your decrypted `.ipa` on an Android phone, even an old one with little storage:
-**no full iOS, no emulator, no app farm, no TestFlight.**
+A beta instala ao lado do IpaEngine original, com os próprios apps e dados.
 
-[iDroid](https://github.com/tiann/iDroid) runs all of iOS on Android: great for a whole iPhone, too much for one app.
-IpaEngine runs only your app and the parts of iOS it needs:
+<a id="beta"></a>
 
-- **Smaller download:** 1.5 GB, not 11 GB
-- **Less space:** 3 GB free, not 50 GB. iOS itself takes 1.2 GB
-- **Older processors:** Armv8.0, such as the Snapdragon 680, which iDroid does not support
-- **Older kernels:** Linux 4.14, not 4.19
-- **Faster start:** 7 seconds, not 55, on the same phone
-- **Faster installs:** 2 to 4 seconds per app, not a minute
+## O que a beta muda
 
-## What's different from iDroid
+- **Português do Brasil** no app.
+- **Permissão de notificação:** a pergunta aparece, e apps como o WhatsApp passam dessa tela.
+- **Som nos jogos** com o celular no vibrar ou no silencioso, no volume de mídia.
+- **Menos calor:** 60 Hz por padrão, com opção de 30, 120 e 144 Hz nas telas que têm essas taxas.
+- **Baixar o iOS completo** nas configurações, para travar menos durante o uso.
+- **Voltar duas vezes** seguidas sai do app.
+- **Links** abrem no Android.
+- **Espaço livre:** os apps recebem o valor certo.
 
-IpaEngine keeps iDroid's kernel, `ikernel`, and its GPU work, and changes what runs on top of them.
+Problema na beta? Fale com [odorizzioficial](https://github.com/odorizzioficial), não com o autor original.
+
+<a id="problema"></a>
+
+## O problema
+
+Você cria apps para iOS, nativos, com Flutter, Kotlin Multiplatform ou React Native, mas não tem um Mac ou um iPhone para
+testar. O IpaEngine roda o seu `.ipa` descriptografado num celular Android, até num antigo e com pouco espaço:
+**sem o iOS inteiro, sem emulador, sem fazenda de aparelhos, sem TestFlight.**
+
+O [iDroid](https://github.com/tiann/iDroid) roda o iOS inteiro no Android: ótimo para ter um iPhone completo, demais para
+um app só. O IpaEngine roda apenas o seu app e as partes do iOS de que ele precisa:
+
+- **Download menor:** 1,5 GB, não 11 GB
+- **Menos espaço:** 3 GB livres, não 50 GB. O iOS em si ocupa 1,2 GB
+- **Processadores mais antigos:** Armv8.0, como o Snapdragon 680, que o iDroid não aceita
+- **Kernels mais antigos:** Linux 4.14, não 4.19
+- **Abre mais rápido:** 7 segundos, não 55, no mesmo celular
+- **Instala mais rápido:** 2 a 4 segundos por app, não um minuto
+
+<a id="idroid"></a>
+
+## O que muda em relação ao iDroid
+
+O IpaEngine mantém o kernel do iDroid, o `ikernel`, e o trabalho dele com a placa de vídeo, e muda o que roda por cima.
 
 | | iDroid | IpaEngine |
 | --- | --- | --- |
-| **Download** | ~11 GB | 1.5 GB, then small parts when an app first uses them |
-| **Storage** | 50 GB free | 1.2 GB with iOS installed, 1.5 GB with two apps, 1.8 GB with three apps and web pages |
-| **iOS on the phone** | the whole system, unpacked before the first boot | only the parts iOS has used, fetched the first time it touches them |
-| **What starts** | all of iOS | your app and the services it needs: about 30 processes with an app open, 34 with a web page |
-| **Android's limit of 32 child processes** | lifted during setup | can stay on: on the S23 Ultra nothing closed with up to 40; the home screen warns, as other phones may be stricter |
-| **Memory** | 6 GB of RAM, 8 GB recommended | 4 GB or more (4 GB is not tested yet) |
-| **Time until the app starts** (iOS stopped) | 54.7 s, after SpringBoard | 7.1 s, with ipa-board |
-| **Installing an app** (iOS running) | about a minute: iOS registers all of its apps again | 2 to 4 s: iOS registers only the new app |
-| **Flutter apps** (Wonderous, scrolling) | 8 frames a second, in wide colour | 25 to 32, or 42 with Fast graphics |
-| **Siri's speech models** | downloaded in the background (~700 MB) | never downloaded |
-| **Languages** | all | English |
-| **Opening an app** | from the Home Screen inside iOS | from an Android app list, or its own Android home-screen shortcut |
-| **Processor** | Armv8.1 or newer (LSE atomics) | Armv8.0 or newer: the missing instructions are [done in software](docs/lse.md) |
-| **Kernel** | Linux 4.19+ (without pointer authentication) | Linux 4.14+ (without pointer authentication) |
+| **Download** | ~11 GB | 1,5 GB, e depois pequenas partes quando um app as usa pela primeira vez |
+| **Armazenamento** | 50 GB livres | 1,2 GB com o iOS instalado, 1,5 GB com dois apps, 1,8 GB com três apps e páginas da web |
+| **iOS no celular** | o sistema inteiro, extraído antes da primeira abertura | só as partes que o iOS já usou, baixadas no primeiro acesso |
+| **O que é iniciado** | o iOS inteiro | o seu app e os serviços de que ele precisa: cerca de 30 processos com um app aberto, 34 com uma página da web |
+| **Limite do Android de 32 processos filhos** | removido na configuração | pode continuar ligado: no S23 Ultra nada fechou com até 40; a tela inicial avisa, porque outros celulares podem ser mais rígidos |
+| **Memória** | 6 GB de RAM, 8 GB recomendados | 4 GB ou mais (4 GB ainda não foi testado) |
+| **Tempo até o app abrir** (com o iOS parado) | 54,7 s, depois do SpringBoard | 7,1 s, com o ipa-board |
+| **Instalar um app** (com o iOS rodando) | cerca de um minuto: o iOS registra todos os apps de novo | 2 a 4 s: o iOS registra só o app novo |
+| **Apps Flutter** (Wonderous, rolando a tela) | 8 quadros por segundo, em cores amplas | 25 a 32, ou 42 com os gráficos em Rápido |
+| **Modelos de voz da Siri** | baixados em segundo plano (~700 MB) | nunca são baixados |
+| **Idiomas do iOS** | todos | inglês |
+| **Abrir um app** | pela Tela de Início dentro do iOS | por uma lista de apps no Android, ou por um atalho próprio na tela inicial do Android |
+| **Processador** | Armv8.1 ou mais novo (LSE atomics) | Armv8.0 ou mais novo: as instruções que faltam são [feitas por software](docs/lse.md) |
+| **Kernel** | Linux 4.19 ou mais novo (sem autenticação de ponteiros) | Linux 4.14 ou mais novo (sem autenticação de ponteiros) |
 
-Download, storage and processes are measured on a Galaxy S23 Ultra after a new install; the storage is the size Android
-shows, and grows a little as apps use new parts of iOS. Times and frames are measured on a Poco X3 NFC
-(Snapdragon 732G, Adreno 618, Linux 4.14); on the S23 Ultra an app shows its first picture 4.8 s after iOS starts.
-Install times are for apps of 0.2 to 60 MB, with iDroid's installer and with ours in the same iOS; just after iOS
-starts, ours takes longer (16 to 40 s).
+Download, armazenamento e processos foram medidos pelo autor original num Galaxy S23 Ultra, depois de uma instalação nova; o
+armazenamento é o tamanho que o Android mostra e cresce um pouco conforme os apps usam novas partes do iOS. Tempos e quadros
+foram medidos num Poco X3 NFC (Snapdragon 732G, Adreno 618, Linux 4.14); no S23 Ultra, um app mostra a primeira imagem 4,8 s
+depois de o iOS iniciar. Os tempos de instalação são de apps de 0,2 a 60 MB, com o instalador do iDroid e com o nosso no
+mesmo iOS; logo depois de o iOS iniciar, o nosso demora mais (16 a 40 s).
 
-How each of these is done, with its numbers: [Optimizations](docs/optimizations.md).
+Como cada coisa foi feita, com os números: [Otimizações](docs/optimizations.md) (em inglês).
 
-## How IpaEngine works
+<a id="como-funciona"></a>
+
+## Como o IpaEngine funciona
 
 ```mermaid
 flowchart LR
-    A["Android app<br/>app list · installer · shortcuts"] --> B["ikernel<br/>iDroid's stand-in for XNU"]
-    B --> C["ipa-board<br/>in SpringBoard's place"]
-    C --> D["Your iOS app"]
-    B -- "touches a missing part" --> E["Lazy store"]
-    E -- "fetches it once, keeps it" --> F["iOS files<br/>on the phone"]
+    A["App Android<br/>lista de apps · instalador · atalhos"] --> B["ikernel<br/>o substituto do XNU, do iDroid"]
+    B --> C["ipa-board<br/>no lugar do SpringBoard"]
+    C --> D["Seu app de iOS"]
+    B -- "acessa uma parte que falta" --> E["Lazy store"]
+    E -- "baixa uma vez e guarda" --> F["Arquivos do iOS<br/>no celular"]
     F --> B
 ```
 
-1. **Install a nearly empty iOS.** The app downloads only the parts that apps have been measured to use, straight from
-   Apple's server. The rest of iOS is on the phone as holes in sparse files, or as names in a list. Other languages,
-   Siri and other files that no app used are left out.
-2. **Fetch on first use.** When iOS reads or maps a part that is not there yet, `ikernel` pauses that thread and the
-   lazy store fetches the piece (16 KB to 256 KB, small files whole), writes it into the file, and iOS goes on. Each
-   part is fetched once and kept. While iOS boots, a profile recorded from real runs is fetched in the background, so
-   iOS rarely waits.
-3. **Start only what is needed.** 36 of iOS's services are kept, and most of them start only when an app asks. Siri,
-   widgets, wallpapers and the rest are off, and helpers that have nothing to do are ended.
-4. **Open the app straight away.** `ipa-board`, a small system app of our own, takes SpringBoard's place. It gives your
-   app its scene, its display and its touches, and opens it as soon as iOS is up. No Home Screen is built.
-5. **Wrap it in Android.** The Android app lists your iOS apps, installs and uninstalls them, pins shortcuts, shows
-   iOS's permission questions, and stops iOS.
+1. **Instala um iOS quase vazio.** O app baixa só as partes que os apps comprovadamente usam, direto do servidor da Apple. O
+   resto do iOS fica no celular como espaços vazios em arquivos esparsos, ou como nomes numa lista. Outros idiomas, a Siri e
+   arquivos que nenhum app usou ficam de fora.
+2. **Baixa no primeiro uso.** Quando o iOS lê ou mapeia uma parte que ainda não está lá, o `ikernel` pausa aquela thread, e o
+   lazy store baixa o pedaço (16 KB a 256 KB, arquivos pequenos inteiros), grava no arquivo, e o iOS continua. Cada parte é
+   baixada uma vez e guardada. Enquanto o iOS inicia, um perfil gravado de usos reais é baixado em segundo plano, então o iOS
+   raramente espera.
+3. **Inicia só o necessário.** Ficam 36 serviços do iOS, e a maioria só inicia quando um app pede. Siri, widgets, papéis de
+   parede e o resto ficam desligados, e os auxiliares sem nada para fazer são encerrados.
+4. **Abre o app direto.** O `ipa-board`, um pequeno app de sistema próprio, fica no lugar do SpringBoard. Ele dá ao seu app a
+   cena, a tela e os toques, e o abre assim que o iOS está pronto. Nenhuma Tela de Início é montada.
+5. **Junta tudo no Android.** O app Android lista os seus apps de iOS, instala e desinstala, fixa atalhos, mostra as perguntas
+   de permissão do iOS e para o iOS.
 
-The design notes behind each step are in [docs/lazy-store.md](docs/lazy-store.md),
-[docs/ipa-board.md](docs/ipa-board.md) and [docs/fast-launch.md](docs/fast-launch.md).
+As notas de projeto de cada etapa estão em [docs/lazy-store.md](docs/lazy-store.md),
+[docs/ipa-board.md](docs/ipa-board.md) e [docs/fast-launch.md](docs/fast-launch.md), em inglês.
 
-## Features
+<a id="recursos"></a>
 
-- **A small download.** Tap **Download iOS**: the app gets only the parts it needs from Apple's server, 1.5 GB, with
-  progress and Pause. No computer is needed.
-- **Install an `.ipa`** with **Import IPA**, or share one to the app. A dialog shows each app's progress, and
-  **Cancel** stops an install that iOS has not started yet.
-- **Fast installation** (not in iDroid). A small library in the installer, `ipa-register`, registers only the app you
-  import, so it is ready in seconds. If that fails, iOS registers every app, as iDroid does.
-- **Faster Flutter apps** (not in iDroid). Flutter draws in normal colour in place of wide colour, 3 to 5 times faster
-  on a Poco X3 NFC ([how](docs/optimizations.md#6-faster-graphics-in-flutter-apps)).
-- **Web pages and web videos** inside apps. Their part of iOS, 76 MB, is fetched in the background when an app that
-  uses web pages opens on Wi-Fi.
-- **Quiet when idle.** With an app open and at rest, iOS uses about a tenth of one processor core on a Poco X3 NFC.
-- **Older processors** (not in iDroid). iOS needs instructions that Armv8.0 processors, such as the Snapdragon 680, do
-  not have. IpaEngine does them in software, for about 1 to 2% of the processor time while an app scrolls
-  ([how](docs/lse.md)). Tested on one phone, a Huawei nova 9 SE.
-- **Your iOS apps in an Android list.** Tap one to open it. Its menu pins it to the Android home screen or uninstalls
-  it, data included.
-- **The engine at a glance.** The home screen shows the memory, processor, processes and storage in use, and which app is
-  running. You can close that app, or stop iOS. A small label over the app shows when iOS downloads files.
-- **Home-screen shortcuts** open straight into the app.
-- **Landscape apps** open in landscape. Other apps turn with the phone, when they support it and Android's
-  rotation is not locked.
-- **Permission questions.** When an app asks for the camera or your photos, iOS's question shows as an Android dialog.
-- **Android's back** goes back inside the iOS app first. From the app's first screen it brings you to your app list.
-- **Stop iOS** from the home screen or the notification when you are done, to save battery and memory.
-- **Record logs** of one app (not in iDroid). Its menu records what the app asks of iOS and what it prints, to report a
-  white screen, a crash or a button that does nothing ([how](docs/logging.md)).
-- **Settings:** light or dark theme, English or Arabic, sharp or fast graphics, battery optimization, stop iOS, and share logs.
+## Recursos
 
-## Requirements
+- **Download pequeno.** Toque em **Baixar o iOS**: o app busca só as partes de que precisa no servidor da Apple, 1,5 GB, com
+  progresso e pausa. Não precisa de computador.
+- **Instale um `.ipa`** com **Importar IPA**, ou compartilhe um com o app. Uma janela mostra o progresso de cada app, e
+  **Cancelar** interrompe uma instalação que o iOS ainda não começou.
+- **Instalação rápida** (não existe no iDroid). Uma pequena biblioteca no instalador, o `ipa-register`, registra só o app que
+  você importa. Se isso falhar, o iOS registra todos os apps, como no iDroid.
+- **Apps Flutter mais rápidos** (não existe no iDroid). O Flutter desenha em cores normais em vez de cores amplas, 3 a 5 vezes
+  mais rápido num Poco X3 NFC ([como](docs/optimizations.md#6-faster-graphics-in-flutter-apps)).
+- **Páginas e vídeos da web** dentro dos apps. A parte do iOS para isso, 76 MB, é baixada em segundo plano quando um app que
+  usa páginas da web abre no Wi-Fi.
+- **Leve quando parado.** Com um app aberto e sem uso, o iOS gasta cerca de um décimo de um núcleo do processador num Poco X3 NFC.
+- **Processadores mais antigos** (não existe no iDroid). O iOS precisa de instruções que os processadores Armv8.0, como o
+  Snapdragon 680, não têm. O IpaEngine as faz por software, por cerca de 1 a 2% do tempo do processador enquanto um app rola a
+  tela ([como](docs/lse.md)). Testado num celular, o Huawei nova 9 SE.
+- **Seus apps de iOS numa lista do Android.** Toque num para abrir. O menu dele fixa na tela inicial do Android ou desinstala,
+  com os dados.
+- **O motor num relance.** A tela inicial mostra memória, processador, processos e armazenamento em uso, e qual app está
+  rodando. Você pode fechar esse app ou parar o iOS. Uma pequena etiqueta sobre o app mostra quando o iOS baixa arquivos.
+- **Atalhos na tela inicial** abrem direto no app.
+- **Apps em paisagem** abrem em paisagem. Os outros giram com o celular, quando aceitam isso e a rotação do Android não está
+  bloqueada.
+- **Perguntas de permissão.** Quando um app pede a câmera ou as suas fotos, a pergunta do iOS aparece como uma janela do Android.
+- **O voltar do Android** volta primeiro dentro do app de iOS. Na primeira tela do app, ele leva à sua lista de apps.
+- **Pare o iOS** pela tela inicial ou pela notificação quando terminar, para economizar bateria e memória.
+- **Grave registros** de um app (não existe no iDroid). O menu dele grava o que o app pede ao iOS e o que ele imprime, para
+  relatar uma tela branca, um fechamento ou um botão que não faz nada ([como](docs/logging.md)).
+- **Configurações:** tema claro ou escuro, idioma em inglês, árabe ou português do Brasil, gráficos nítidos ou rápidos, taxa de
+  atualização, otimização de bateria, parar o iOS e compartilhar registros.
 
-| Requirement | Details |
-| --- | --- |
-| **Android** | Android 8 or newer, 64-bit |
-| **Processor** | arm64 only: Armv8.0 or newer. x86 (Intel, AMD), 32-bit phones and Android emulators on a PC do not work. Those without LSE atomics or FP16 are [new and tested on one phone](docs/lse.md). |
-| **Kernel** | Linux 4.14+ without pointer authentication. With it, Linux 5.13+ or a kernel with PAC key control backported (as iDroid). |
-| **Memory** | 4 GB RAM or more. 6 GB is safer: tested with 6 GB and 12 GB; 4 GB is not tested yet. |
-| **Free storage** | 3 GB for the install, plus your apps. In the beta, downloading all the parts of iOS is optional and takes about 7.7 GB. |
-| **GPU** | a GPU iDroid supports ([iDroid's KNOWN-ISSUES.md](https://github.com/tiann/iDroid/blob/main/KNOWN-ISSUES.md#gpu)). The Adreno 610 and 618 are tested; on the 610, choose Fast in Settings > Graphics for Flutter apps. |
-| **Apps** | unencrypted `.ipa` files. App Store downloads are encrypted and will not run. An app whose extensions alone are encrypted is installed without them. |
-| **Firmware** | iOS 27.2.1 for iPhone 14 (Apple's software, under Apple's license) |
-| **Tested on** | Poco X3 NFC (Snapdragon 732G, Android 12, Linux 4.14), Galaxy S23 Ultra (Snapdragon 8 Gen 2, Android 17) and Huawei nova 9 SE (Snapdragon 680, Android 11, Linux 4.19). By odorizzioficial, with test builds of the beta: Galaxy S25 (Snapdragon 8 Elite, 12 GB of RAM, Android 17, Linux 6.6) |
+<a id="requirements"></a>
 
-Meeting these does not promise that every phone or app works. Exynos and Tensor phones are not tested yet.
-
-### Requisitos em português
+## Requisitos
 
 | Requisito | Detalhes |
 | --- | --- |
 | **Android** | Android 8 ou mais novo, de 64 bits |
-| **Processador** | Só ARM de 64 bits (arm64). Não funciona em Intel ou AMD (x86), em celular de 32 bits nem em emulador de Android no PC. |
-| **Kernel** | Linux 4.14 ou mais novo. Processadores mais recentes, com autenticação de ponteiros (PAC), precisam do 5.13 ou de um kernel adaptado pelo fabricante. |
+| **Processador** | Só ARM de 64 bits (arm64): Armv8.0 ou mais novo. Não funciona em Intel ou AMD (x86), em celular de 32 bits nem em emulador de Android no PC. Os que não têm LSE atomics ou FP16 são [novidade e foram testados num celular só](docs/lse.md). |
+| **Kernel** | Linux 4.14 ou mais novo, sem autenticação de ponteiros (PAC). Com ela, Linux 5.13 ou mais novo, ou um kernel adaptado pelo fabricante com o controle das chaves PAC (como no iDroid). |
 | **RAM** | 4 GB ou mais. Com 6 GB é mais seguro: 4 GB ainda não foi testado. |
 | **Espaço livre** | 3 GB, mais os seus apps. Baixar o iOS completo é opcional e ocupa cerca de 7,7 GB. |
-| **Placa de vídeo** | Precisa ser [compatível com o iDroid](https://github.com/tiann/iDroid/blob/main/KNOWN-ISSUES.md#gpu) |
-| **Apps** | Arquivos `.ipa` sem criptografia. Os baixados da App Store são criptografados e não abrem. |
+| **Placa de vídeo** | Precisa ser compatível com o iDroid ([lista em inglês](https://github.com/tiann/iDroid/blob/main/KNOWN-ISSUES.md#gpu)). Na Adreno 610, escolha Rápido em Configurações > Gráficos para apps Flutter. |
+| **Apps** | Arquivos `.ipa` sem criptografia. Os baixados da App Store são criptografados e não abrem. Um app em que só as extensões são criptografadas é instalado sem elas. |
+| **Firmware** | iOS 27.2.1 do iPhone 14 (software da Apple, sob a licença da Apple) |
 
-**Celulares testados**
+Cumprir os requisitos não garante que todo celular ou app funcione. O app confere o processador, o kernel, a RAM e o espaço na
+primeira abertura.
 
-| Celular | Processador | Android | Testado por |
-| --- | --- | --- | --- |
-| Galaxy S25 | Snapdragon 8 Elite | 17 | odorizzioficial |
-| Galaxy S23 Ultra | Snapdragon 8 Gen 2 | 17 | Ma7moud3ly |
-| Poco X3 NFC | Snapdragon 732G | 12 | Ma7moud3ly |
-| Huawei nova 9 SE | Snapdragon 680 | 11 | Ma7moud3ly |
+<a id="testados"></a>
 
-Cumprir os requisitos não garante que todo celular ou app funcione. Exynos e Tensor ainda não foram testados.
+## Celulares testados
 
-O app confere o processador, o kernel, a RAM e o espaço na primeira abertura.
+| Celular | Processador | RAM | Android | Kernel | Resultado | Testado por |
+| --- | --- | --- | --- | --- | --- | --- |
+| Galaxy S25 | Snapdragon 8 Elite | 12 GB | 17 | 6.6 | Apps e jogos abrem | odorizzioficial |
+| Galaxy A16 (SM-A165M/DS) | MediaTek Helio G99 | 8 GB | 17 (One UI 9) | 6.12 | Instalou e abriu um app. A instalação do iOS e dos apps é demorada | odorizzioficial |
+| Galaxy S23 Ultra | Snapdragon 8 Gen 2 | 12 GB | 17 | | Funciona | Ma7moud3ly |
+| Poco X3 NFC | Snapdragon 732G | 6 GB | 12 | 4.14 | Funciona | Ma7moud3ly |
+| Huawei nova 9 SE | Snapdragon 680 | | 11 | 4.19 | Funciona, mas vídeos da web não tocam | Ma7moud3ly |
 
-## Known issues
+Exynos e Tensor ainda não foram testados.
 
-- Web videos do not play on the Huawei nova 9 SE: the player opens, then goes blank.
-- A web page opened in an app's first half minute can stay blank while its files download. Open it again.
-- iOS and its keyboard are in English only. Your app keeps its own languages.
-- Not tested yet: taking a picture with the camera, a GPS position, in-app purchases, and phones with 4 GB of RAM.
+<a id="known-issues"></a>
 
-Found another one? [Open an issue](https://github.com/Ma7moud3ly/IpaEngine/issues/new/choose).
+## Problemas conhecidos
 
-## Structure
+- Vídeos da web não tocam no Huawei nova 9 SE: o player abre e depois fica em branco.
+- Uma página da web aberta no primeiro meio minuto de um app pode ficar em branco enquanto os arquivos dela são baixados. Abra de novo.
+- O iOS e o teclado dele ficam só em inglês. O seu app mantém os próprios idiomas.
+- O login do Google pode falhar em apps modificados. Entrar por páginas da web é experimental.
+- Ainda não testados: tirar uma foto com a câmera, posição do GPS, compras dentro do app e celulares com 4 GB de RAM.
 
-```
-upstream/idroid/    iDroid v0.11.0, untouched (git submodule)
-overlay/            IpaEngine's files, laid over iDroid at build time (overlay.lock pins what they replace)
-  app/              the Android app: app list, installer, settings, lazy store client
-  kernel/           ikernel: faults and reads that wait for the lazy store, older processors
-  guest/board/      ipa-board, the system app in SpringBoard's place
-  guest/applaunch/  ipa-launch, the fallback for a build without ipa-board
-  guest/installer/  ipa-register, which registers one app after an import
-  tools/fwprep/     firmware preparation: the store, IPSW ranges, Siri and app-mode jobs
-tools/              build (overlay/, apk-builder/), slim iOS (slim/), measurements (measure/), phone/, brand/
-docs/               design notes
-```
+<a id="estrutura"></a>
 
-Every file is described in [docs/structure.md](docs/structure.md).
-
-## Building
-
-In Git Bash, with Docker:
+## Estrutura
 
 ```
-git clone https://github.com/Ma7moud3ly/IpaEngine.git
+upstream/idroid/    iDroid v0.11.0, sem mudanças (submódulo do git)
+overlay/            arquivos do IpaEngine, colocados sobre o iDroid na compilação (overlay.lock registra o que eles substituem)
+  app/              o app Android: lista de apps, instalador, configurações, cliente do lazy store
+  kernel/           ikernel: falhas e leituras que esperam o lazy store, processadores mais antigos
+  guest/board/      ipa-board, o app de sistema no lugar do SpringBoard
+  guest/applaunch/  ipa-launch, a alternativa para uma compilação sem o ipa-board
+  guest/installer/  ipa-register, que registra um app depois de importado
+  tools/fwprep/     preparação do firmware: o store, trechos do IPSW, Siri e tarefas do modo app
+tools/              compilação (overlay/, apk-builder/), iOS reduzido (slim/), medições (measure/), phone/, brand/
+docs/               notas de projeto
+```
+
+Cada arquivo está descrito em [docs/structure.md](docs/structure.md), em inglês. O código da beta fica na branch
+[`beta`](https://github.com/odorizzioficial/IpaEngine/tree/beta).
+
+<a id="compilar"></a>
+
+## Compilar
+
+No Git Bash, com o Docker:
+
+```
+git clone -b beta https://github.com/odorizzioficial/IpaEngine.git
 cd IpaEngine
 git submodule update --init
 docker build -t ipa-apk-builder tools/apk-builder
-sh tools/overlay/prebuilt.sh path/to/iDroid-v0.11.0.apk
+sh tools/overlay/prebuilt.sh caminho/do/iDroid-v0.11.0.apk
 sh tools/overlay/build.sh
 ```
 
-`prebuilt.sh` takes the Mac-built and GPU parts from the APK of the pinned iDroid release, which you download from
-iDroid's GitHub releases page. `build.sh` builds `out/ipa-engine.apk`. Install it, open
-it and tap **Download iOS**.
+O `prebuilt.sh` pega as partes feitas no Mac e as da placa de vídeo do APK da versão do iDroid usada aqui, que você baixa na
+página de releases do iDroid no GitHub. O `build.sh` gera o `out/ipa-engine.apk`. Instale, abra e toque em **Baixar o iOS**.
 
-## Documentation
+<a id="documentacao"></a>
 
-| Document | What it covers |
+## Documentação
+
+Os documentos estão em inglês.
+
+| Documento | Assunto |
 | --- | --- |
-| [docs/structure.md](docs/structure.md) | every folder and file, and where to change what |
-| [docs/optimizations.md](docs/optimizations.md) | what is smaller and faster than iDroid, how, and by how much |
-| [docs/lse.md](docs/lse.md) | older processors (Armv8.0): how their missing instructions run, tests and speed |
-| [docs/logging.md](docs/logging.md) | recording logs of an app: sharing it, personal data, reading it |
-| [docs/building.md](docs/building.md) | building the APK, app mode, `fwprep ranges` |
-| [docs/slim-ios.md](docs/slim-ios.md) | for developers: making a slim iOS on your computer and putting it on the phone |
-| [docs/overlay.md](docs/overlay.md) | how the overlay sits on iDroid, every override, moving to a new iDroid release |
-| [docs/lazy-store.md](docs/lazy-store.md) | fetching iOS on first use: faults, reads, the store, profiles |
-| [docs/ipa-board.md](docs/ipa-board.md) | the system app in SpringBoard's place |
-| [docs/fast-launch.md](docs/fast-launch.md) | measuring and cutting the time until the app starts |
+| [docs/structure.md](docs/structure.md) | cada pasta e arquivo, e onde mudar o quê |
+| [docs/optimizations.md](docs/optimizations.md) | o que é menor e mais rápido que no iDroid, como e quanto |
+| [docs/lse.md](docs/lse.md) | processadores mais antigos (Armv8.0): como rodam as instruções que faltam, testes e velocidade |
+| [docs/logging.md](docs/logging.md) | gravar registros de um app: compartilhar, dados pessoais, como ler |
+| [docs/building.md](docs/building.md) | compilar o APK, o modo app, `fwprep ranges` |
+| [docs/slim-ios.md](docs/slim-ios.md) | para desenvolvedores: criar um iOS reduzido no computador e colocar no celular |
+| [docs/overlay.md](docs/overlay.md) | como o overlay fica sobre o iDroid, cada substituição, como mudar para uma nova versão do iDroid |
+| [docs/lazy-store.md](docs/lazy-store.md) | baixar o iOS no primeiro uso: falhas, leituras, o store, perfis |
+| [docs/ipa-board.md](docs/ipa-board.md) | o app de sistema no lugar do SpringBoard |
+| [docs/fast-launch.md](docs/fast-launch.md) | medir e reduzir o tempo até o app abrir |
 
-## Credits and license
+<a id="creditos"></a>
 
-IpaEngine is based on [iDroid](https://github.com/tiann/iDroid) by tiann and contributors, and like iDroid it is free
-software under the GNU GPL, version 3 or later ([LICENSE](LICENSE)). It is not made or endorsed by the
-iDroid project, Apple or Google.
+## Créditos e licença
 
-[IpaBox](https://github.com/wkbin/IpaBox) is a separate project, also based on iDroid. Since
-[v0.33.0](https://github.com/wkbin/IpaBox/releases/tag/v0.33.0) it includes these features from IpaEngine, and credits it:
+A IpaEngine Beta é uma versão modificada do [IpaEngine](https://github.com/Ma7moud3ly/IpaEngine), criado por Ma7moud3ly. O
+crédito do projeto original é dele. A beta não é feita nem aprovada por ele.
 
-- the 1.5 GB download, with the rest of iOS fetched on first use (the lazy store)
-- web page files fetched in the background, and the label that shows downloads
-- `ipa-board` in SpringBoard's place, with about 36 iOS services
-- iOS's permission questions as Android dialogs
-- ending idle helpers, and leaving out Siri's speech models
-- installing an app by registering only that app (`ipa-register`)
-- Android's back gesture inside iOS apps
-- faster Flutter apps, drawn in normal colour
-- iOS's crypto self-test run in full only once
+O IpaEngine é baseado no [iDroid](https://github.com/tiann/iDroid), de tiann e colaboradores, e como ele é software livre sob a
+GNU GPL, versão 3 ou posterior ([LICENSE](LICENSE)). Não é feito nem aprovado pelo projeto iDroid, pela Apple ou pelo Google.
 
-The logo's Android robot is reproduced or modified from work created and shared by Google and used according to terms
-described in the [Creative Commons 3.0 Attribution License](https://creativecommons.org/licenses/by/3.0/).
+O [IpaBox](https://github.com/wkbin/IpaBox) é um projeto separado, também baseado no iDroid. Desde a
+[v0.33.0](https://github.com/wkbin/IpaBox/releases/tag/v0.33.0) ele inclui estes recursos do IpaEngine, e dá o crédito:
 
-IpaEngine contains no Apple software. iOS, iPhone and TestFlight are trademarks of Apple Inc.; Android is a trademark of
-Google LLC.
+- o download de 1,5 GB, com o resto do iOS baixado no primeiro uso (o lazy store)
+- arquivos de páginas da web baixados em segundo plano, e a etiqueta que mostra os downloads
+- o `ipa-board` no lugar do SpringBoard, com cerca de 36 serviços do iOS
+- as perguntas de permissão do iOS como janelas do Android
+- encerrar auxiliares parados, e deixar de fora os modelos de voz da Siri
+- instalar um app registrando só ele (`ipa-register`)
+- o gesto de voltar do Android dentro dos apps de iOS
+- apps Flutter mais rápidos, desenhados em cores normais
+- o autoteste de criptografia do iOS feito por completo só uma vez
+
+O robô do Android no logo é reproduzido ou modificado a partir de trabalho criado e compartilhado pelo Google e usado conforme os
+termos da [Licença Creative Commons 3.0 Atribuição](https://creativecommons.org/licenses/by/3.0/).
+
+O IpaEngine não contém software da Apple. iOS, iPhone e TestFlight são marcas da Apple Inc.; Android é uma marca do Google LLC.
