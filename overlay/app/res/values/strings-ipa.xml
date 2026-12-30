@@ -94,6 +94,12 @@
     <string name="ipa_graphics">Graphics</string>
     <string name="ipa_graphics_sharp">Sharp (3×)</string>
     <string name="ipa_graphics_fast">Fast (2×)</string>
+    <string name="ipa_graphics_help">How many pixels iOS draws.\n\nSharp (3×): full detail, as on an iPhone. The phone works harder, gets warmer and uses more battery.\n\nFast (2×): less than half the pixels. Text and pictures are a little softer, and games run smoother and cooler. Best for simpler phones, or when a game stutters.\n\nApplies the next time iOS starts.</string>
+    <string name="ipa_refresh_120">120 Hz</string>
+    <string name="ipa_refresh_120_detail">120 Hz: smoother motion, more heat and battery use</string>
+    <string name="ipa_refresh_144">144 Hz</string>
+    <string name="ipa_refresh_144_detail">144 Hz: the smoothest motion, the most heat and battery use</string>
+    <string name="ipa_refresh_help">How many times a second the screen is drawn.\n\nAuto: as fast as the screen allows.\n120 or 144 Hz: smoother motion, with more heat and battery use. Only on screens that have them.\n60 Hz: as on the iPhone 14, the recommended balance.\n30 Hz: the least work, for simple phones.\n\nMany games stay at 30 or 60 whatever is chosen. If Android limits the screen, as in battery saver, its limit applies.\n\nApplies the next time iOS starts.</string>
     <string name="ipa_graphics_next">Applies the next time iOS starts</string>
     <string name="ipa_settings_stop">Stop iOS</string>
     <string name="ipa_settings_stop_detail">Ends iOS and closes the app to free its memory</string>
