@@ -112,6 +112,13 @@ iOS shows the page in Safari's process, which app mode does not have. Android's 
 
 It needs Chrome 137 or later. A page that ends on an `https` address stays iOS's, and fails as before.
 
+## Sound
+
+iOS mutes most games while the ring/silent switch is at silent: those whose audio session is Ambient
+or SoloAmbient. On Android a game plays at the media volume on vibrate and silent as well. In app mode
+the switch is always at ring (`atRing` in `MainActivity.java`, `sayRinger` in `ipa-board.c`), and
+`ipa-back.dylib` makes the two categories Playback (`takeSound`).
+
 ## Camera
 
 ipa-board puts the app into the main display's layout (`FBMainDisplayLayoutPublisher addElement:`).

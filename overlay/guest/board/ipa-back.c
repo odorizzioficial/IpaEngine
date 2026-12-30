@@ -17,6 +17,7 @@
 //
 // It asks whether the app may send notifications (requestNotifications), as SpringBoard does on an
 // iPhone.
+// It has the app's sound play whatever the ring/silent switch says (takeSound).
 //
 // No iOS SDK: libSystem alone, UIKit through the Objective-C runtime. All on the main queue but the
 // notification itself.
@@ -305,6 +306,77 @@ static void asked(void *arg) {
   if (answer) notify_post(answer);
 }
 
+// An app's sound plays whatever the ring/silent switch says, as on Android: the audio session's
+// categories that the switch mutes, which most games use, become the one it does not. Ambient sound
+// goes on beside other apps' sound.
+static BOOL (*g_category)(id, SEL, id, id), (*g_categoryOptions)(id, SEL, id, unsigned long, id);
+static BOOL (*g_categoryMode)(id, SEL, id, id, unsigned long, id);
+static BOOL (*g_categoryPolicy)(id, SEL, id, id, unsigned long, unsigned long, id);
+static BOOL (*g_active)(id, SEL, BOOL, id), (*g_activeOptions)(id, SEL, BOOL, unsigned long, id);
+
+static id sessionText(const char *s) { return M1(id, getClass("NSString"), "stringWithUTF8String:", const char *, s); }
+static int sameText(id a, const char *b) { return a && M1(BOOL, a, "isEqualToString:", id, sessionText(b)); }
+
+// category, or the one in its place; *options gets MixWithOthers where the app asked for Ambient.
+static id heard(id category, unsigned long *options) {
+  int ambient = sameText(category, "AVAudioSessionCategoryAmbient");
+  if (!ambient && !sameText(category, "AVAudioSessionCategorySoloAmbient")) return category;
+  if (ambient) *options |= 1;
+  return sessionText("AVAudioSessionCategoryPlayback");
+}
+
+static BOOL setCategory(id self, SEL cmd, id category, id error) {
+  unsigned long options = 0;
+  id now = heard(category, &options);
+  if (options && g_categoryOptions) return g_categoryOptions(self, selector("setCategory:withOptions:error:"), now, options, error);
+  return g_category(self, cmd, now, error);
+}
+static BOOL setCategoryOptions(id self, SEL cmd, id category, unsigned long options, id error) {
+  id now = heard(category, &options);
+  return g_categoryOptions(self, cmd, now, options, error);
+}
+static BOOL setCategoryMode(id self, SEL cmd, id category, id mode, unsigned long options, id error) {
+  id now = heard(category, &options);
+  return g_categoryMode(self, cmd, now, mode, options, error);
+}
+static BOOL setCategoryPolicy(id self, SEL cmd, id category, id mode, unsigned long policy, unsigned long options, id error) {
+  id now = heard(category, &options);
+  return g_categoryPolicy(self, cmd, now, mode, policy, options, error);
+}
+
+// An app that chose none has SoloAmbient.
+static void chooseCategory(id session) {
+  if (g_category && sameText(M0(id, session, "category"), "AVAudioSessionCategorySoloAmbient"))
+    g_category(session, selector("setCategory:error:"), sessionText("AVAudioSessionCategoryPlayback"), 0);
+}
+static BOOL setActive(id self, SEL cmd, BOOL active, id error) {
+  if (active) chooseCategory(self);
+  return g_active(self, cmd, active, error);
+}
+static BOOL setActiveOptions(id self, SEL cmd, BOOL active, unsigned long options, id error) {
+  if (active) chooseCategory(self);
+  return g_activeOptions(self, cmd, active, options, error);
+}
+
+static void takeSound(void) {
+  id session = getClass("AVAudioSession");
+  if (!session || g_category) return;
+  static const struct { const char *name; void *with; void **was; } kMethods[] = {
+      {"setCategory:error:", (void *)setCategory, (void **)&g_category},
+      {"setCategory:withOptions:error:", (void *)setCategoryOptions, (void **)&g_categoryOptions},
+      {"setCategory:mode:options:error:", (void *)setCategoryMode, (void **)&g_categoryMode},
+      {"setCategory:mode:routeSharingPolicy:options:error:", (void *)setCategoryPolicy, (void **)&g_categoryPolicy},
+      {"setActive:error:", (void *)setActive, (void **)&g_active},
+      {"setActive:withOptions:error:", (void *)setActiveOptions, (void **)&g_activeOptions},
+  };
+  for (unsigned i = 0; i < sizeof kMethods / sizeof *kMethods; i++) {
+    id method = instanceMethod(session, selector(kMethods[i].name));
+    if (!method) continue;
+    *kMethods[i].was = implementation(method);
+    setImplementation(method, kMethods[i].with);
+  }
+}
+
 static void observe(const char *name, BOOL shows) {
   id center = M0(id, getClass("NSNotificationCenter"), "defaultCenter");
   id text = M1(id, getClass("NSString"), "stringWithUTF8String:", const char *, name);
@@ -342,6 +414,7 @@ static void turnsChanged(id self, SEL cmd, BOOL animated) {
 static void answerNotifications(void);
 static void takeLogins(void);
 static void start(void *arg) {
+  takeSound();  // where AVFAudio came after the constructor
   (void)arg;
   answerNotifications();  // for an app that loads UserNotifications as it starts
   takeLogins();  // for an app that loads AuthenticationServices as it starts
@@ -787,5 +860,6 @@ __attribute__((constructor)) static void load(void) {
     setImplementation(method, infoValue);
   }
   answerNotifications();  // before the app's own code too: some ask as they start
+  takeSound();
   dispatch_after_f(dispatch_time(0, 0), _dispatch_main_q, 0, start);
 }
