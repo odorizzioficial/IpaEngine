@@ -91,6 +91,12 @@ jobs:
           echo "$IDROID_SHA256  $APK" | sha256sum -c -
           sh tools/overlay/prebuilt.sh "$APK"
 
+      # Test builds of this branch keep one signing key, so that each installs over the last.
+      - uses: actions/cache@v4
+        with:
+          path: artifacts/debug.keystore
+          key: test-signing-key
+
       - name: Build image
         run: docker build -q -t ipa-apk-builder tools/apk-builder
 
