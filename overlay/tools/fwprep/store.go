@@ -39,7 +39,8 @@ import (
 // there, the profile becomes store.prefetch.done.
 //
 // "ahead NAME\n" asks for the profile NAME.profile beside the root, what a kind of program uses,
-// and "soon NAME\n" for the same without haste (ahead.go).
+// and "soon NAME\n" for the same without haste (ahead.go). "full start\n" asks for all of iOS's code
+// (full.go).
 //
 // Its progress goes to store.progress beside the root (progress.go).
 //
@@ -202,6 +203,8 @@ type store struct {
 	extra      atomic.Bool     // the profile being fetched is one of them, not the first prefetch
 	prefetchMu sync.Mutex      // held by the profile being fetched: one at a time
 
+	full fullState // all of iOS's code, when asked for (full.go)
+
 	names *names // nil without root.names.gz
 }
 
@@ -242,6 +245,9 @@ func (s *store) serve(c net.Conn) {
 		return
 	} else if verb == "ahead" || verb == "soon" {
 		answer(c, s.ahead(p, verb == "ahead"))
+		return
+	} else if verb == "full" {
+		answer(c, s.fullRequest(p))
 		return
 	}
 	f := strings.SplitN(line, " ", 4)

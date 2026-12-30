@@ -116,4 +116,14 @@
     <string name="install_installed">Installed</string>
     <string name="install_left_out">Installed without these parts, which the App Store encrypted. Their features will not work:\n%1$s</string>
     <string name="install_cancel_late">iOS is already installing it, so it cannot be cancelled now.</string>
+    <!-- All of iOS's code ahead (FullIosService). -->
+    <string name="full_title">Prepare all of iOS</string>
+    <string name="full_detail">Downloads iOS\'s code ahead, so that apps stop less the first time they use a part of it</string>
+    <string name="full_confirm">Downloads %1$s and keeps it on this phone (%2$s free). Apps then stop less for parts of iOS. It does not make games draw faster.\n\nYou can pause it and go on later.</string>
+    <string name="full_done">Ready: iOS\'s code is all on this phone</string>
+    <string name="full_space">Not enough free storage. Free some space, then tap to go on.</string>
+    <string name="full_error">The download stopped. Tap to go on.</string>
+    <string name="full_pause">Pause the download?</string>
+    <string name="full_pause_detail">What is downloaded stays. You can go on later.</string>
+    <string name="full_pausing">Pausing…</string>
 </resources>

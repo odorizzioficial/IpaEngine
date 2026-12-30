@@ -182,6 +182,14 @@ With a source that answers in 45 ms the profile took under 10 seconds, against a
 
 `recipes/symbols.profile` is what iOS reads when an app makes a stack trace, such as for a failed connection: the symbol tables of 35 libraries, beyond `app.profile`: 30 runs in the cache's `dyldlinkedit` file, 10.1 MB (about 14 MB from Apple). `python tools/slim/symbols.py SYSTEM.tar` writes it from the full archive. `WebParts` sends `soon symbols` after `soon keyboard`.
 
+## All of the code ahead
+
+**Settings > Prepare all of iOS** downloads what no profile lists: the whole dyld cache (6.25 GB) and
+the files of `System/Library/Frameworks`, `Fonts` and `CoreImage` (1.4 GB), less what is there
+already. In one phone's logs of five runs, 80% of the bytes that apps had stopped for were in these. `FullIosService` sends the store
+`full size`, then `full start` or `full stop` (`tools/fwprep/full.go`). It goes in steps of 128 MB, so
+that the other profiles get their turn, leaves 1 GB of the phone free, and goes on where it stopped.
+
 ## Compression
 
 Pieces stay as written: plain, in the file. Compression on the phone (pieces kept compressed and unpacked into memory on fault) is a later step on top of this one; the fault path is the same, only the store's source becomes a local compressed file.

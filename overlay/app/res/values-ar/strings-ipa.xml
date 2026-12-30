@@ -104,4 +104,13 @@
     <string name="install_installed">تم التثبيت</string>
     <string name="install_left_out">أجزاء مشفّرة من المتجر لم تُثبَّت، لذا لن تعمل ميزاتها:\n%1$s</string>
     <string name="install_cancel_late">النظام يثبّته الآن، لذا لا يمكن الإلغاء.</string>
+    <string name="full_title">تجهيز النظام كاملًا</string>
+    <string name="full_detail">ينزّل شيفرة iOS مسبقًا، فتتوقف التطبيقات أقل عند استخدام جزء منها لأول مرة</string>
+    <string name="full_confirm">ينزّل %1$s ويحفظها على هذا الهاتف (المساحة المتاحة %2$s). تتوقف التطبيقات بعدها أقل لتنزيل أجزاء من iOS. لا يجعل ذلك رسومات الألعاب أسرع.\n\nيمكنك إيقافه مؤقتًا والمتابعة لاحقًا.</string>
+    <string name="full_done">جاهز: شيفرة iOS كلها على هذا الهاتف</string>
+    <string name="full_space">المساحة المتاحة غير كافية. وفّر بعض المساحة ثم اضغط للمتابعة.</string>
+    <string name="full_error">توقف التنزيل. اضغط للمتابعة.</string>
+    <string name="full_pause">إيقاف التنزيل مؤقتًا؟</string>
+    <string name="full_pause_detail">يبقى ما تم تنزيله. يمكنك المتابعة لاحقًا.</string>
+    <string name="full_pausing">جارٍ الإيقاف مؤقتًا…</string>
 </resources>
