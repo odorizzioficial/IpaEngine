@@ -38,7 +38,7 @@ var ipaBoardHeld = []string{
 // starts with iOS or with any app, the second when an app asks for it.
 //
 // Off, because every app would start them: com.apple.logd and logd_helper (logd does not run
-// without it), com.apple.usernotificationsd, com.apple.accountsd, com.apple.geod, com.apple.nehelper,
+// without it), com.apple.accountsd, com.apple.geod, com.apple.nehelper,
 // com.apple.UserEventAgent-System, com.apple.powerd, com.apple.fseventsd.
 //
 // gestaltJob stays only while gestaltCached is false.
@@ -64,6 +64,7 @@ var ipaBoardJobs = map[string]bool{
 	"com.apple.nanoregistryd":            true, // locationd answers no app without it
 
 	"com.apple.tccd":                           true,
+	"com.apple.usernotificationsd":             true, // an app's question whether it may send notifications
 	"com.apple.securityd":                      true,
 	"com.apple.trustd":                         true,
 	"com.apple.nsurlsessiond":                  true,
