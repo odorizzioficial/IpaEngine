@@ -153,6 +153,7 @@ public final class IpaSettingsActivity extends Activity {
                 }));
 
         g = ui.card(body, getString(R.string.setup_ios));
+        PowerDefaults.apply(this);
         SharedPreferences display = getSharedPreferences(PhoneDisplay.PREFS, MODE_PRIVATE);
         String[] graphics = {getString(R.string.ipa_graphics_sharp), getString(R.string.ipa_graphics_fast)};
         int now = display.getInt(PhoneDisplay.SCALE, 3) == 2 ? 1 : 0;
@@ -160,6 +161,17 @@ public final class IpaSettingsActivity extends Activity {
                 ui.choose(getString(R.string.ipa_graphics), graphics, now, which -> {
                     if (which == now) return;
                     display.edit().putInt(PhoneDisplay.SCALE, which == 1 ? 2 : 3).commit();
+                    Toast.makeText(this, R.string.ipa_graphics_next, Toast.LENGTH_LONG).show();
+                    render();
+                }));
+        Gpu.RefreshMode[] rates = Gpu.RefreshMode.values();
+        String[] rateNames = new String[rates.length];
+        for (int i = 0; i < rates.length; i++) rateNames[i] = getString(rates[i].label);
+        Gpu.RefreshMode rate = Gpu.RefreshMode.current(this);
+        ui.row(g, getString(R.string.settings_refresh), getString(rate.detail), v ->
+                ui.choose(getString(R.string.settings_refresh), rateNames, rate.ordinal(), which -> {
+                    if (rates[which] == rate) return;
+                    rates[which].save(this);
                     Toast.makeText(this, R.string.ipa_graphics_next, Toast.LENGTH_LONG).show();
                     render();
                 }));
