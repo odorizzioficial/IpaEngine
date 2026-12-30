@@ -1786,8 +1786,8 @@ void finish_copyout_msg(Msg* m, const CopyoutMeta& meta, uint8_t* out, uint64_t 
   fill_trailer(tr, m, tsize, meta.seqno, meta.context);
   memcpy(out + meta.size, tr, tsize);
   if (log_on(Log::kTrap)) {
-    char hex[3 * 96 + 1] = {};
-    uint32_t nshow = meta.size < 96 ? meta.size : 96;
+    char hex[3 * 320 + 1] = {};
+    uint32_t nshow = meta.size < 320 ? meta.size : 320;
     for (uint32_t i = 0; i < nshow; ++i) snprintf(hex + 3 * i, 4, "%02x ", out[i]);
     logf("  rcv id %u size %u: %s", m->id, meta.size, hex);
     // XPC errors: the keys with their values (type word + value) in hex.

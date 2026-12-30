@@ -79,7 +79,7 @@ final class RecordLog {
         String programs = prefs(c).getString(PROGRAMS, null);
         return programs == null ? Collections.emptyList() : Arrays.asList(
                 "--log", "trap,path",                       // each request to iOS, and the files looked for
-                "--only", programs,
+                "--only", programs + ",pkd",  // pkd: what starts the app's extensions
                 "--guest-env", "OS_ACTIVITY_DT_MODE=1");    // iOS's log messages on the standard error output
     }
 }
